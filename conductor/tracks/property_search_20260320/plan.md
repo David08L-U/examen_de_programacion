@@ -1,0 +1,55 @@
+# Track property_search_20260320 Implementation Plan
+
+## Phase 1: Foundation (Mock Data & Types)
+- [ ] Task: Define property types and mock data
+    - [ ] Create `types/property.ts` for property and filter definitions
+    - [ ] Create `lib/mock-data.ts` with sample property listings
+- [ ] Task: Install `lucide-react` icons
+    - [ ] Install dependency
+    - [ ] Verify installation with a simple test
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation' (Protocol in workflow.md)
+
+## Phase 2: Layout & Navigation
+- [ ] Task: Implement `Navbar` component
+    - [ ] [~] Write tests for `Navbar` (logo, links, profile)
+    - [ ] Implement `Navbar` using Tailwind and Lucide icons
+- [ ] Task: Implement `Layout` structure
+    - [ ] Update `app/layout.tsx` with `Navbar` and global styles
+    - [ ] Ensure dark mode support and minimalist aesthetics
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Layout & Navigation' (Protocol in workflow.md)
+
+## Phase 3: Hero & Search Bar
+- [ ] Task: Implement `Hero` component
+    - [ ] [~] Write tests for `Hero` (title, search input, chips)
+    - [ ] Implement `Hero` with minimalist luxury style
+- [ ] Task: Implement `SearchBar` with Property Type Chips
+    - [ ] [~] Write tests for search interaction and chips
+    - [ ] Implement search bar and type selection chips
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Hero & Search Bar' (Protocol in workflow.md)
+
+## Phase 4: Filters Modal
+- [ ] Task: Implement `FiltersModal` component
+    - [ ] [~] Write tests for modal open/close and filter state
+    - [ ] Implement modal with Location, Price Range, and Property Type
+- [ ] Task: Implement Room Counters and Amenities
+    - [ ] [~] Write tests for counters and amenities selection
+    - [ ] Implement counter controls and amenity chips
+- [ ] Task: Conductor - User Manual Verification 'Phase 4: Filters Modal' (Protocol in workflow.md)
+
+## Phase 5: Property Cards & Grids
+- [ ] Task: Implement `PropertyCard` component
+    - [ ] [~] Write tests for `PropertyCard` (image, details, badges)
+    - [ ] Implement card with high-res imagery and hover effects
+- [ ] Task: Implement `FeaturedCollections` and `PropertyGrid`
+    - [ ] [~] Write tests for grid layout and data mapping
+    - [ ] Implement grids for exclusive and new properties
+- [ ] Task: Conductor - User Manual Verification 'Phase 5: Property Cards & Grids' (Protocol in workflow.md)
+
+## Phase 6: Final Integration & Mobile Optimization
+- [ ] Task: Connect Home page to all components
+    - [ ] Update `app/page.tsx` with all sections
+    - [ ] Verify end-to-end flow from search to property view
+- [ ] Task: Mobile Optimization and Dark Mode Check
+    - [ ] [~] Verify responsive behavior on small screens
+    - [ ] Ensure all components look premium in dark mode
+- [ ] Task: Conductor - User Manual Verification 'Phase 6: Final Integration & Mobile Optimization' (Protocol in workflow.md)
