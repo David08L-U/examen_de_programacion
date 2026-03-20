@@ -5,9 +5,9 @@
 - [x] Task: Define property types and mock data 0bb21c6
     - [x] Create `types/property.ts` for property and filter definitions 0bb21c6
     - [x] Create `lib/mock-data.ts` with sample property listings 0bb21c6
-- [~] Task: Initialize shadcn/ui and install components
-    - [ ] Run `npx shadcn@latest init`
-    - [ ] Install components: `card`, `input`, `select`, `textarea`, `button`, `checkbox`, `avatar`, `badge`, `breadcrumb`, `label`
+- [x] Task: Initialize shadcn/ui and install components 944f51e
+    - [x] Run `npx shadcn@latest init` 944f51e
+    - [x] Install components: `card`, `input`, `select`, `textarea`, `button`, `checkbox`, `avatar`, `badge`, `breadcrumb`, `label` 944f51e
 - [ ] Task: Install `lucide-react` icons
     - [ ] Install dependency
     - [ ] Verify installation with a simple test
