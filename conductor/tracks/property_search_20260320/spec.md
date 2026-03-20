@@ -48,6 +48,8 @@ Implement a high-end property discovery and search experience for Luxu Real Esta
 - **Next.js App Router:** Components in `app/` or `components/`.
 - **React 19:** Use latest hooks and features.
 - **Tailwind CSS 4:** Utility-first styling.
+- **shadcn/ui:** Component library for accessible and styled UI primitives.
+  - Required components: `card`, `input`, `select`, `textarea`, `button`, `checkbox`, `avatar`, `badge`, `breadcrumb`, `label`.
 - **Lucide React:** Modern icons.
 - **TDD:** Unit tests for all components.
 - **Mobile First:** Responsive layout for all screens.
