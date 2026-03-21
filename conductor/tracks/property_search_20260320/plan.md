@@ -40,14 +40,14 @@
     - [x] Implement counter controls and amenity chips 0b1f04b
 - [x] Task: Conductor - User Manual Verification 'Phase 4: Filters Modal' (Protocol in workflow.md) 5704e26
 
-## Phase 5: Property Cards & Grids
+## Phase 5: Property Cards & Grids [checkpoint: 9bccde1]
 - [x] Task: Implement `PropertyCard` component e608543
     - [x] [x] Write tests for `PropertyCard` (image, details, badges) e608543
     - [x] Implement card with high-res imagery and hover effects e608543
 - [x] Task: Implement `FeaturedCollections` and `PropertyGrid` ddc7658
     - [x] [x] Write tests for grid layout and data mapping ddc7658
     - [x] Implement grids for exclusive and new properties ddc7658
-- [ ] Task: Conductor - User Manual Verification 'Phase 5: Property Cards & Grids' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 5: Property Cards & Grids' (Protocol in workflow.md) 9bccde1
 
 ## Phase 6: Final Integration & Mobile Optimization
 - [ ] Task: Connect Home page to all components
