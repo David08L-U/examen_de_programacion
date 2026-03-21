@@ -23,10 +23,10 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Layout & Navigation' (Protocol in workflow.md) cc29bbc
 
 ## Phase 3: Hero & Search Bar
-- [ ] Task: Implement `Hero` component
-    - [ ] [~] Write tests for `Hero` (title, search input, chips)
-    - [ ] Implement `Hero` with minimalist luxury style
-- [ ] Task: Implement `SearchBar` with Property Type Chips
+- [x] Task: Implement `Hero` component c9ccfad
+    - [x] [x] Write tests for `Hero` (title, search input, chips) c9ccfad
+    - [x] Implement `Hero` with minimalist luxury style c9ccfad
+- [~] Task: Implement `SearchBar` with Property Type Chips
     - [ ] [~] Write tests for search interaction and chips
     - [ ] Implement search bar and type selection chips
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Hero & Search Bar' (Protocol in workflow.md)
