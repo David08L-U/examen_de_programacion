@@ -32,4 +32,16 @@ describe('FiltersModal', () => {
     const resetButton = screen.getByRole('button', { name: /clear all/i });
     expect(resetButton).toBeInTheDocument();
   });
+
+  it('renders room counters for bedrooms and bathrooms', () => {
+    render(<FiltersModal open={true} onOpenChange={vi.fn()} onApply={vi.fn()} />);
+    expect(screen.getByText(/Bedrooms/i)).toBeInTheDocument();
+    expect(screen.getByText(/Bathrooms/i)).toBeInTheDocument();
+  });
+
+  it('renders amenity selection', () => {
+    render(<FiltersModal open={true} onOpenChange={vi.fn()} onApply={vi.fn()} />);
+    expect(screen.getByText(/Pool/i)).toBeInTheDocument();
+    expect(screen.getByText(/Gym/i)).toBeInTheDocument();
+  });
 });

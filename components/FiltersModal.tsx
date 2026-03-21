@@ -6,14 +6,14 @@ import {
   DialogContent, 
   DialogHeader, 
   DialogTitle, 
-  DialogFooter,
-  DialogClose
+  DialogFooter
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Slider } from '@/components/ui/slider';
+import { Plus, Minus } from 'lucide-react';
 import { PropertyFilter, PropertyType } from '@/types/property';
 
 interface FiltersModalProps {
@@ -37,15 +37,24 @@ export function FiltersModal({
     initialFilters.minPrice || 0,
     initialFilters.maxPrice || 10000000
   ]);
+  const [bedrooms, setBedrooms] = useState(initialFilters.bedrooms || 0);
+  const [bathrooms, setBathrooms] = useState(initialFilters.bathrooms || 0);
+  const [selectedAmenities, setSelectedAmenities] = useState<string[]>(
+    initialFilters.amenities || []
+  );
 
   const propertyTypes: PropertyType[] = ['Residential', 'Commercial', 'Land', 'Industrial'];
+  const amenities = ['Pool', 'Gym', 'Parking', 'Garden', 'Security', 'Sea View'];
 
   const handleApply = () => {
     onApply({
       location,
       type: propertyType || undefined,
       minPrice: priceRange[0],
-      maxPrice: priceRange[1]
+      maxPrice: priceRange[1],
+      bedrooms: bedrooms || undefined,
+      bathrooms: bathrooms || undefined,
+      amenities: selectedAmenities.length > 0 ? selectedAmenities : undefined
     });
     onOpenChange(false);
   };
@@ -54,11 +63,22 @@ export function FiltersModal({
     setLocation('');
     setPropertyType(null);
     setPriceRange([0, 10000000]);
+    setBedrooms(0);
+    setBathrooms(0);
+    setSelectedAmenities([]);
+  };
+
+  const toggleAmenity = (amenity: string) => {
+    setSelectedAmenities(prev => 
+      prev.includes(amenity) 
+        ? prev.filter(a => a !== amenity) 
+        : [...prev, amenity]
+    );
   };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="sm:max-w-[425px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-2xl font-bold">Filters</DialogTitle>
         </DialogHeader>
@@ -109,6 +129,71 @@ export function FiltersModal({
               onValueChange={(val) => setPriceRange(val as [number, number])}
               className="py-4"
             />
+          </div>
+
+          {/* Rooms */}
+          <div className="grid grid-cols-2 gap-4">
+            <div className="grid gap-2">
+              <Label className="text-sm font-semibold">Bedrooms</Label>
+              <div className="flex items-center gap-3">
+                <Button 
+                  variant="outline" 
+                  size="icon" 
+                  className="h-8 w-8 rounded-full"
+                  onClick={() => setBedrooms(Math.max(0, bedrooms - 1))}
+                >
+                  <Minus className="h-4 w-4" />
+                </Button>
+                <span className="text-sm font-medium w-4 text-center">{bedrooms || 'Any'}</span>
+                <Button 
+                  variant="outline" 
+                  size="icon" 
+                  className="h-8 w-8 rounded-full"
+                  onClick={() => setBedrooms(bedrooms + 1)}
+                >
+                  <Plus className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+            <div className="grid gap-2">
+              <Label className="text-sm font-semibold">Bathrooms</Label>
+              <div className="flex items-center gap-3">
+                <Button 
+                  variant="outline" 
+                  size="icon" 
+                  className="h-8 w-8 rounded-full"
+                  onClick={() => setBathrooms(Math.max(0, bathrooms - 1))}
+                >
+                  <Minus className="h-4 w-4" />
+                </Button>
+                <span className="text-sm font-medium w-4 text-center">{bathrooms || 'Any'}</span>
+                <Button 
+                  variant="outline" 
+                  size="icon" 
+                  className="h-8 w-8 rounded-full"
+                  onClick={() => setBathrooms(bathrooms + 1)}
+                >
+                  <Plus className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          {/* Amenities */}
+          <div className="grid gap-2">
+            <Label className="text-sm font-semibold">Amenities</Label>
+            <div className="flex flex-wrap gap-2">
+              {amenities.map((amenity) => (
+                <Badge 
+                  key={amenity} 
+                  variant={selectedAmenities.includes(amenity) ? "default" : "outline"}
+                  className="px-4 py-2 text-sm cursor-pointer transition-colors rounded-full"
+                  onClick={() => toggleAmenity(amenity)}
+                >
+                  {amenity}
+                </Badge>
+              ))}
+            </div>
           </div>
         </div>
 
