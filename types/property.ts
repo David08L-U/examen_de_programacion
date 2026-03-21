@@ -1,29 +1,30 @@
-export type PropertyType = 'House' | 'Apartment' | 'Villa' | 'Penthouse' | 'Condo' | 'Townhouse'
+export type PropertyType = 'Residential' | 'Commercial' | 'Land' | 'Industrial' | 'Villa' | 'Penthouse' | 'House';
 
-export type ListingStatus = 'FOR SALE' | 'FOR RENT' | 'Exclusive' | 'New Arrival'
+export type ListingStatus = 'FOR SALE' | 'FOR RENT' | 'Exclusive' | 'New Arrival' | 'Featured';
 
 export interface Property {
-  id: string
-  title: string
-  price: number
-  location: string
-  address: string
-  type: PropertyType
-  status: ListingStatus
-  beds: number
-  baths: number
-  sqft: number
-  image: string
-  description?: string
-  amenities?: string[]
+  id: string;
+  title: string;
+  price: number;
+  location: string;
+  address: string;
+  type: PropertyType;
+  status: ListingStatus;
+  bedrooms: number;
+  bathrooms: number;
+  area: number;
+  images: string[];
+  description: string;
+  amenities: string[];
+  isFeatured?: boolean;
 }
 
-export interface SearchFilters {
-  location?: string
-  minPrice?: number
-  maxPrice?: number
-  propertyType?: PropertyType | 'All'
-  beds?: number
-  baths?: number
-  amenities?: string[]
+export interface PropertyFilter {
+  location?: string;
+  type?: PropertyType;
+  minPrice?: number;
+  maxPrice?: number;
+  bedrooms?: number;
+  bathrooms?: number;
+  amenities?: string[];
 }
