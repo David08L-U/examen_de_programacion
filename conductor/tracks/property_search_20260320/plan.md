@@ -50,10 +50,10 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 5: Property Cards & Grids' (Protocol in workflow.md) 9bccde1
 
 ## Phase 6: Final Integration & Mobile Optimization
-- [ ] Task: Connect Home page to all components
-    - [ ] Update `app/page.tsx` with all sections
-    - [ ] Verify end-to-end flow from search to property view
-- [ ] Task: Mobile Optimization and Dark Mode Check
+- [x] Task: Connect Home page to all components af623eb
+    - [x] Update `app/page.tsx` with all sections af623eb
+    - [x] Verify end-to-end flow from search to property view af623eb
+- [~] Task: Mobile Optimization and Dark Mode Check
     - [ ] [~] Verify responsive behavior on small screens
     - [ ] Ensure all components look premium in dark mode
 - [ ] Task: Conductor - User Manual Verification 'Phase 6: Final Integration & Mobile Optimization' (Protocol in workflow.md)
