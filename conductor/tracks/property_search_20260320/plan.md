@@ -14,10 +14,10 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation' (Protocol in workflow.md) 850e05b
 
 ## Phase 2: Layout & Navigation
-- [ ] Task: Implement `Navbar` component
-    - [ ] [~] Write tests for `Navbar` (logo, links, profile)
-    - [ ] Implement `Navbar` using Tailwind and Lucide icons
-- [ ] Task: Implement `Layout` structure
+- [x] Task: Implement `Navbar` component b905d43
+    - [x] [x] Write tests for `Navbar` (logo, links, profile) b905d43
+    - [x] Implement `Navbar` using Tailwind and Lucide icons b905d43
+- [~] Task: Implement `Layout` structure
     - [ ] Update `app/layout.tsx` with `Navbar` and global styles
     - [ ] Ensure dark mode support and minimalist aesthetics
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Layout & Navigation' (Protocol in workflow.md)
