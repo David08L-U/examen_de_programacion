@@ -17,9 +17,9 @@
 - [x] Task: Implement `Navbar` component b905d43
     - [x] [x] Write tests for `Navbar` (logo, links, profile) b905d43
     - [x] Implement `Navbar` using Tailwind and Lucide icons b905d43
-- [~] Task: Implement `Layout` structure
-    - [ ] Update `app/layout.tsx` with `Navbar` and global styles
-    - [ ] Ensure dark mode support and minimalist aesthetics
+- [x] Task: Implement `Layout` structure 63f0b41
+    - [x] Update `app/layout.tsx` with `Navbar` and global styles 63f0b41
+    - [x] Ensure dark mode support and minimalist aesthetics 63f0b41
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Layout & Navigation' (Protocol in workflow.md)
 
 ## Phase 3: Hero & Search Bar
