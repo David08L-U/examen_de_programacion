@@ -32,10 +32,10 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Hero & Search Bar' (Protocol in workflow.md) 9310877
 
 ## Phase 4: Filters Modal
-- [ ] Task: Implement `FiltersModal` component
-    - [ ] [~] Write tests for modal open/close and filter state
-    - [ ] Implement modal with Location, Price Range, and Property Type
-- [ ] Task: Implement Room Counters and Amenities
+- [x] Task: Implement `FiltersModal` component 91a69fd
+    - [x] [x] Write tests for modal open/close and filter state 91a69fd
+    - [x] Implement modal with Location, Price Range, and Property Type 91a69fd
+- [~] Task: Implement Room Counters and Amenities
     - [ ] [~] Write tests for counters and amenities selection
     - [ ] Implement counter controls and amenity chips
 - [ ] Task: Conductor - User Manual Verification 'Phase 4: Filters Modal' (Protocol in workflow.md)
