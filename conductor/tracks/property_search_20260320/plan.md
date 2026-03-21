@@ -26,9 +26,9 @@
 - [x] Task: Implement `Hero` component c9ccfad
     - [x] [x] Write tests for `Hero` (title, search input, chips) c9ccfad
     - [x] Implement `Hero` with minimalist luxury style c9ccfad
-- [~] Task: Implement `SearchBar` with Property Type Chips
-    - [ ] [~] Write tests for search interaction and chips
-    - [ ] Implement search bar and type selection chips
+- [x] Task: Implement `SearchBar` with Property Type Chips 051f83b
+    - [x] [x] Write tests for search interaction and chips 051f83b
+    - [x] Implement search bar and type selection chips 051f83b
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Hero & Search Bar' (Protocol in workflow.md)
 
 ## Phase 4: Filters Modal
