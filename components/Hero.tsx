@@ -1,10 +1,26 @@
 'use client';
 
 import { SearchBar } from './SearchBar';
+import { FiltersModal } from './FiltersModal';
+import { useState } from 'react';
+import { PropertyFilter } from '@/types/property';
 
-export function Hero() {
-  const handleSearch = (filters: any) => {
-    console.log('Searching with filters:', filters);
+interface HeroProps {
+  onFiltersChange?: (filters: Partial<PropertyFilter>) => void;
+}
+
+export function Hero({ onFiltersChange }: HeroProps) {
+  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
+
+  const handleSearch = (filters: Partial<PropertyFilter>) => {
+    if (onFiltersChange) {
+      onFiltersChange(filters);
+    }
+    // Scroll to results
+    const resultsElement = document.getElementById('results');
+    if (resultsElement) {
+      resultsElement.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
@@ -26,7 +42,17 @@ export function Hero() {
             </p>
           </div>
 
-          <SearchBar onSearch={handleSearch} />
+          <SearchBar 
+            onSearch={handleSearch} 
+            onOpenFilters={() => setIsFiltersOpen(true)} 
+          />
+          
+          <FiltersModal 
+            open={isFiltersOpen} 
+            onOpenChange={setIsFiltersOpen} 
+            onApply={handleSearch}
+            initialFilters={{}}
+          />
         </div>
       </div>
     </section>
