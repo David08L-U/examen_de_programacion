@@ -41,10 +41,10 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 4: Filters Modal' (Protocol in workflow.md) 5704e26
 
 ## Phase 5: Property Cards & Grids
-- [ ] Task: Implement `PropertyCard` component
-    - [ ] [~] Write tests for `PropertyCard` (image, details, badges)
-    - [ ] Implement card with high-res imagery and hover effects
-- [ ] Task: Implement `FeaturedCollections` and `PropertyGrid`
+- [x] Task: Implement `PropertyCard` component e608543
+    - [x] [x] Write tests for `PropertyCard` (image, details, badges) e608543
+    - [x] Implement card with high-res imagery and hover effects e608543
+- [~] Task: Implement `FeaturedCollections` and `PropertyGrid`
     - [ ] [~] Write tests for grid layout and data mapping
     - [ ] Implement grids for exclusive and new properties
 - [ ] Task: Conductor - User Manual Verification 'Phase 5: Property Cards & Grids' (Protocol in workflow.md)
