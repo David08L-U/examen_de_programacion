@@ -31,14 +31,14 @@
     - [x] Implement search bar and type selection chips 051f83b
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Hero & Search Bar' (Protocol in workflow.md) 9310877
 
-## Phase 4: Filters Modal
+## Phase 4: Filters Modal [checkpoint: 5704e26]
 - [x] Task: Implement `FiltersModal` component 91a69fd
     - [x] [x] Write tests for modal open/close and filter state 91a69fd
     - [x] Implement modal with Location, Price Range, and Property Type 91a69fd
 - [x] Task: Implement Room Counters and Amenities 0b1f04b
     - [x] [x] Write tests for counters and amenities selection 0b1f04b
     - [x] Implement counter controls and amenity chips 0b1f04b
-- [ ] Task: Conductor - User Manual Verification 'Phase 4: Filters Modal' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 4: Filters Modal' (Protocol in workflow.md) 5704e26
 
 ## Phase 5: Property Cards & Grids
 - [ ] Task: Implement `PropertyCard` component
