@@ -44,9 +44,9 @@
 - [x] Task: Implement `PropertyCard` component e608543
     - [x] [x] Write tests for `PropertyCard` (image, details, badges) e608543
     - [x] Implement card with high-res imagery and hover effects e608543
-- [~] Task: Implement `FeaturedCollections` and `PropertyGrid`
-    - [ ] [~] Write tests for grid layout and data mapping
-    - [ ] Implement grids for exclusive and new properties
+- [x] Task: Implement `FeaturedCollections` and `PropertyGrid` ddc7658
+    - [x] [x] Write tests for grid layout and data mapping ddc7658
+    - [x] Implement grids for exclusive and new properties ddc7658
 - [ ] Task: Conductor - User Manual Verification 'Phase 5: Property Cards & Grids' (Protocol in workflow.md)
 
 ## Phase 6: Final Integration & Mobile Optimization
