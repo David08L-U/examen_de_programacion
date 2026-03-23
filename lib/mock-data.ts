@@ -102,3 +102,7 @@ export const mockProperties: Property[] = [
     amenities: ['Parking', 'AC', 'Wifi', 'Patio']
   }
 ];
+
+export const getFavorites = (): Property[] => {
+  return [...mockProperties]; // For now, all mock properties are favorites
+};
