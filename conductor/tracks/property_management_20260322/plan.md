@@ -12,7 +12,7 @@
 - [x] Task: Implement `StatsOverview` Cards c1380f3
     - [ ] Write tests for the stats counters and iconography.
     - [ ] Implement cards for "Total Listings", "Active Properties", and "Pending Sale".
-- [ ] Task: Implement `PropertyManagementTable`
+- [x] Task: Implement `PropertyManagementTable` 1419c9c
     - [ ] Write tests for property listing (details, price, badges, and actions).
     - [ ] Implement the table to match the visually identified layout.
 - [ ] Task: Add Pagination and Filter Actions
