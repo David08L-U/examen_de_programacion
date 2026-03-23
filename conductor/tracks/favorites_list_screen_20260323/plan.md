@@ -17,12 +17,12 @@ Implement the "Favorites" feature as a standalone page using mock data, followin
 - [x] Task: Update `components/Navbar.tsx` to include a link to the "Favorites" page (active state if on that route) 9608076
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Setup & Routing' (Protocol in workflow.md) b84e0ac
 
-### Phase 2: Data & State Management
-- [ ] Task: Update `lib/mock-data.ts` to include a `getFavorites()` function or flag properties as favorites.
-- [ ] Task: Create a custom hook `useFavorites` (e.g., in `hooks/use-favorites.ts`) to manage favorites list and removal logic using local state/mock data.
-- [ ] Task: Write Tests for `useFavorites` (removal, sorting, fetching)
-- [ ] Task: Implement `useFavorites` to pass tests
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: Data & State Management' (Protocol in workflow.md)
+### Phase 2: Data & State Management [checkpoint: d75a04c]
+- [x] Task: Update `lib/mock-data.ts` to include a `getFavorites()` function or flag properties as favorites. f71309b
+- [x] Task: Create a custom hook `useFavorites` (e.g., in `hooks/use-favorites.ts`) to manage favorites list and removal logic using local state/mock data. f71309b
+- [x] Task: Write Tests for `useFavorites` (removal, sorting, fetching) f71309b
+- [x] Task: Implement `useFavorites` to pass tests f71309b
+- [x] Task: Conductor - User Manual Verification 'Phase 2: Data & State Management' (Protocol in workflow.md) d75a04c
 
 ### Phase 3: UI Implementation
 - [ ] Task: Ensure required shadcn/ui components are installed (`card`, `button`, `badge`, `select`, `avatar`, `skeleton`).
