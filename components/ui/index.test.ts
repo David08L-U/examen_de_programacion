@@ -13,5 +13,6 @@ describe('shadcn/ui Components', () => {
     expect(UI).toHaveProperty('Badge')
     expect(UI).toHaveProperty('Breadcrumb')
     expect(UI).toHaveProperty('Label')
+    expect(UI).toHaveProperty('Field')
   })
 })
