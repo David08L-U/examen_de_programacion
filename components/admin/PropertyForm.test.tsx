@@ -37,6 +37,24 @@ describe("PropertyForm", () => {
     expect(screen.getByLabelText("Parking Spots")).toBeDefined();
   });
 
+  it("renders Photos section with drag and drop area", () => {
+    render(<PropertyForm onSubmit={mockOnSubmit} />);
+    expect(screen.getByText("Property Photos")).toBeDefined();
+    expect(screen.getByText(/Drag and drop images here/i)).toBeDefined();
+  });
+
+  it("renders gallery when images are provided", () => {
+    const initialData: any = {
+      title: "Test",
+      images: ["https://example.com/image1.jpg", "https://example.com/image2.jpg"]
+    };
+    render(<PropertyForm onSubmit={mockOnSubmit} initialData={initialData} />);
+    const images = screen.getAllByRole("img");
+    // Some components like Avatar or others might also use img, 
+    // but in our current form only gallery should have them
+    expect(images.length).toBeGreaterThanOrEqual(2);
+  });
+
   it("shows validation error for mandatory fields when submitted empty", async () => {
     render(<PropertyForm onSubmit={mockOnSubmit} />);
     const submitButton = screen.getByRole("button", { name: /Save/i });
@@ -57,13 +75,10 @@ describe("PropertyForm", () => {
     render(<PropertyForm onSubmit={mockOnSubmit} />);
     const poolCheckbox = screen.getByLabelText(/Swimming Pool/i);
     
-    // Check it
     fireEvent.click(poolCheckbox);
     
-    // We can verify it's checked by checking the aria-checked on the primitive or just submitting
     const submitButton = screen.getByRole("button", { name: /Save/i });
     
-    // Fill required fields to allow submission
     fireEvent.change(screen.getByLabelText(/Title/i), { target: { value: "Test" } });
     fireEvent.change(screen.getByLabelText(/Price/i), { target: { value: "100" } });
     fireEvent.change(screen.getByLabelText(/Address/i), { target: { value: "Addr" } });
@@ -78,7 +93,6 @@ describe("PropertyForm", () => {
       }));
     });
 
-    // Uncheck it
     fireEvent.click(poolCheckbox);
     fireEvent.click(submitButton);
 

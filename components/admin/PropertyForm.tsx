@@ -41,6 +41,7 @@ const formSchema = z.object({
   parking: z.number().min(0).optional(),
   description: z.string().optional(),
   amenities: z.array(z.string()).default([]),
+  images: z.array(z.string()).default([]),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -84,6 +85,7 @@ export default function PropertyForm({
       parking: initialData?.parking || 0,
       description: initialData?.description || "",
       amenities: initialData?.amenities || [],
+      images: initialData?.images || [],
     },
   });
 
@@ -120,6 +122,35 @@ export default function PropertyForm({
             <FieldError errors={[errors.title]} />
           </Field>
 
+          <Field>
+            <FieldLabel htmlFor="type">Property Type</FieldLabel>
+            <Select
+              defaultValue={form.getValues("type")}
+              onValueChange={(val) => setValue("type", val as any)}
+            >
+              <SelectTrigger id="type" className="border-gray-200">
+                <SelectValue placeholder="Select type" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {propertyTypes.map((type) => (
+                    <SelectItem key={type} value={type}>
+                      {type}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </Field>
+        </CardContent>
+      </Card>
+
+      {/* Pricing Section */}
+      <Card className="border-gray-100 shadow-sm">
+        <CardHeader>
+          <CardTitle className="text-lg font-bold text-[#19322F]">Pricing & Status</CardTitle>
+        </CardHeader>
+        <CardContent className="grid gap-6 md:grid-cols-2">
           <Field data-invalid={!!errors.price}>
             <FieldLabel htmlFor="price">Price ($) *</FieldLabel>
             <Input
@@ -146,27 +177,6 @@ export default function PropertyForm({
                   {listingStatuses.map((status) => (
                     <SelectItem key={status} value={status}>
                       {status}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
-          </Field>
-
-          <Field>
-            <FieldLabel htmlFor="type">Property Type</FieldLabel>
-            <Select
-              defaultValue={form.getValues("type")}
-              onValueChange={(val) => setValue("type", val as any)}
-            >
-              <SelectTrigger id="type" className="border-gray-200">
-                <SelectValue placeholder="Select type" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectGroup>
-                  {propertyTypes.map((type) => (
-                    <SelectItem key={type} value={type}>
-                      {type}
                     </SelectItem>
                   ))}
                 </SelectGroup>
@@ -297,6 +307,49 @@ export default function PropertyForm({
               ))}
             </div>
           </Field>
+        </CardContent>
+      </Card>
+
+      {/* Photos Section */}
+      <Card className="border-gray-100 shadow-sm">
+        <CardHeader>
+          <CardTitle className="text-lg font-bold text-[#19322F]">Property Photos</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div className="border-2 border-dashed border-gray-200 rounded-xl p-10 flex flex-col items-center justify-center bg-gray-50/50 hover:bg-gray-50 transition-colors cursor-pointer group">
+            <div className="w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center text-gray-400 group-hover:text-[#006655] transition-colors mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            </div>
+            <p className="text-[#19322F] font-medium">Drag and drop images here</p>
+            <p className="text-xs text-[#5C706D] mt-1">Supports JPG, PNG and WEBP. Max 5MB per file.</p>
+          </div>
+
+          {watch("images").length > 0 && (
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+              {watch("images").map((image, index) => (
+                <div key={index} className="relative aspect-video rounded-lg overflow-hidden group">
+                  <img
+                    src={image}
+                    alt={`Property ${index + 1}`}
+                    className="object-cover w-full h-full"
+                  />
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                    <Button type="button" size="sm" variant="secondary" className="h-7 text-xs">
+                      Make Main
+                    </Button>
+                    <Button type="button" size="sm" variant="destructive" className="h-7 text-xs bg-red-500/80 hover:bg-red-500">
+                      Remove
+                    </Button>
+                  </div>
+                  {index === 0 && (
+                    <div className="absolute top-2 left-2 bg-[#006655] text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">
+                      Main
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
         </CardContent>
       </Card>
 
