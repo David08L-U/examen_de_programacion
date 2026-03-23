@@ -4,7 +4,7 @@
 - [x] Task: Set up admin routing and layout structure 46d2544
     - [ ] Create `app/admin/layout.tsx` for admin-specific navigation (Admin Navbar).
     - [ ] Define basic breadcrumb navigation for admin paths.
-- [ ] Task: Install required shadcn/ui admin components
+- [~] Task: Install required shadcn/ui admin components
     - [ ] Install components: `table`, `card`, `badge`, `button`, `avatar`, `navigation-menu`, `dialog`, `separator`, `input`, `label`.
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation' (Protocol in workflow.md)
 
