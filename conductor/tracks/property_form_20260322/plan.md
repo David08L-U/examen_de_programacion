@@ -25,7 +25,7 @@
 
 ## Phase 4: Integration & Mobile Polish
 - [x] Task: Connect all form sections to the main form state. (63dba9e)
-- [~] Task: Write end-to-end tests for a complete property submission flow.
-- [ ] Task: Verify responsive behavior on tablet and desktop.
-- [ ] Task: Final dark mode support check.
+- [x] Task: Write end-to-end tests for a complete property submission flow. (43602f0)
+- [x] Task: Verify responsive behavior on tablet and desktop. (43602f0)
+- [x] Task: Final dark mode support check. (43602f0)
 - [ ] Task: Conductor - User Manual Verification 'Phase 4: Integration & Mobile Polish' (Protocol in workflow.md)
