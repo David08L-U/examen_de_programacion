@@ -9,5 +9,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [~] **Track: Property Management Dashboard**
+- [x] **Track: Property Management Dashboard**
   *Link: [./tracks/property_management_20260322/](./tracks/property_management_20260322/)*
