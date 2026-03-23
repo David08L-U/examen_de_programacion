@@ -11,3 +11,8 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 - [x] **Track: Property Management Dashboard**
   *Link: [./tracks/property_management_20260322/](./tracks/property_management_20260322/)*
+
+---
+
+- [x] **Track: Favorites List Screen**
+*Link: [./tracks/favorites_list_screen_20260323/](./tracks/favorites_list_screen_20260323/)*
