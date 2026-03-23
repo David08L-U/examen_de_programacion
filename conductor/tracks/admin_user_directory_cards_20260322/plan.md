@@ -5,7 +5,7 @@
 - [x] Task: Define mock user data structure and constants (including roles, status, and performance metrics). 106fe58
 - [x] Task: Create a base `UserRow` component structure (failing tests first). 126bfee
 
-## Phase 2: User Row Implementation
+## Phase 2: User Row Implementation [checkpoint: 22bcda4]
 - [x] Task: Implement `UserRow` component using Shadcn primitives: cbf2c8f
     - [x] `Avatar` with status indicator (dot).
     - [x] `Badge` for User ID and Role.
@@ -13,7 +13,7 @@
     - [x] Performance columns (Properties, Sales YTD).
     - [x] `DropdownMenu` for the "Change Role" button with role icons and "Suspend User" action.
 - [x] Task: Apply "Minimalist Luxury" styling using project colors (Mosque, Nordic, Clear Day). cbf2c8f
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: User Row' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 2: User Row' (Protocol in workflow.md) 22bcda4
 
 ## Phase 3: Directory Layout & Filtering
 - [ ] Task: Implement `UserDirectoryHeader` for column labels (User Details, Role & Status, Performance, Actions).
