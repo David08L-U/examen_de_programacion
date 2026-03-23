@@ -13,9 +13,11 @@ import { Edit2, Trash2, Bed, Bath, Maximize } from "lucide-react";
 
 interface PropertyManagementTableProps {
   properties: Property[];
+  onEdit?: (property: Property) => void;
+  onDelete?: (id: string) => void;
 }
 
-export default function PropertyManagementTable({ properties }: PropertyManagementTableProps) {
+export default function PropertyManagementTable({ properties, onEdit, onDelete }: PropertyManagementTableProps) {
   const getStatusColor = (status: string) => {
     switch (status.toLowerCase()) {
       case "active":
@@ -104,10 +106,20 @@ export default function PropertyManagementTable({ properties }: PropertyManageme
                 </TableCell>
                 <TableCell className="py-4 text-right pr-6">
                   <div className="flex items-center justify-end gap-2">
-                    <Button variant="ghost" size="icon" className="h-8 w-8 text-[#5C706D] hover:text-[#006655]">
+                    <Button 
+                      variant="ghost" 
+                      size="icon" 
+                      className="h-8 w-8 text-[#5C706D] hover:text-[#006655]"
+                      onClick={() => onEdit?.(property)}
+                    >
                       <Edit2 className="h-4 w-4" />
                     </Button>
-                    <Button variant="ghost" size="icon" className="h-8 w-8 text-[#5C706D] hover:text-red-600">
+                    <Button 
+                      variant="ghost" 
+                      size="icon" 
+                      className="h-8 w-8 text-[#5C706D] hover:text-red-600"
+                      onClick={() => onDelete?.(property.id)}
+                    >
                       <Trash2 className="h-4 w-4" />
                     </Button>
                   </div>

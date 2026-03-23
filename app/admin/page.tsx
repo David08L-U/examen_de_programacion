@@ -18,11 +18,29 @@ import { mockProperties } from "@/lib/mock-data";
 import { Property } from "@/types/property";
 
 export default function AdminDashboardPage() {
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingProperty, setEditingProperty] = useState<Property | null>(null);
 
   const handleAddProperty = (data: Partial<Property>) => {
     console.log("Adding property:", data);
-    setIsAddModalOpen(false);
+    setIsModalOpen(false);
+  };
+
+  const handleEditProperty = (data: Partial<Property>) => {
+    console.log("Updating property:", data);
+    setIsModalOpen(false);
+    setEditingProperty(null);
+  };
+
+  const openEditModal = (property: Property) => {
+    setEditingProperty(property);
+    setIsModalOpen(true);
+  };
+
+  const handleDeleteProperty = (id: string) => {
+    if (confirm("Are you sure you want to delete this property?")) {
+      console.log("Deleting property:", id);
+    }
   };
 
   return (
@@ -39,7 +57,10 @@ export default function AdminDashboardPage() {
             Filter
           </Button>
           
-          <Dialog open={isAddModalOpen} onOpenChange={setIsAddModalOpen}>
+          <Dialog open={isModalOpen} onOpenChange={(open) => {
+            setIsModalOpen(open);
+            if (!open) setEditingProperty(null);
+          }}>
             <DialogTrigger asChild>
               <Button className="bg-[#006655] hover:bg-[#005244] text-white flex items-center gap-2">
                 <Plus className="h-4 w-4" />
@@ -48,15 +69,23 @@ export default function AdminDashboardPage() {
             </DialogTrigger>
             <DialogContent className="sm:max-w-[600px] border-none shadow-lg">
               <DialogHeader>
-                <DialogTitle className="text-xl font-bold text-[#19322F]">Add New Property</DialogTitle>
+                <DialogTitle className="text-xl font-bold text-[#19322F]">
+                  {editingProperty ? "Edit Property" : "Add New Property"}
+                </DialogTitle>
                 <DialogDescription className="text-[#5C706D]">
-                  Enter the details of the new property listing.
+                  {editingProperty 
+                    ? "Update the details of the property listing." 
+                    : "Enter the details of the new property listing."}
                 </DialogDescription>
               </DialogHeader>
               <div className="py-4">
                 <PropertyForm 
-                  onSubmit={handleAddProperty} 
-                  onCancel={() => setIsAddModalOpen(false)} 
+                  initialData={editingProperty || undefined}
+                  onSubmit={editingProperty ? handleEditProperty : handleAddProperty} 
+                  onCancel={() => {
+                    setIsModalOpen(false);
+                    setEditingProperty(null);
+                  }} 
                 />
               </div>
             </DialogContent>
@@ -68,7 +97,11 @@ export default function AdminDashboardPage() {
       <StatsOverview />
 
       {/* Properties Table */}
-      <PropertyManagementTable properties={mockProperties} />
+      <PropertyManagementTable 
+        properties={mockProperties} 
+        onEdit={openEditModal}
+        onDelete={handleDeleteProperty}
+      />
 
       {/* Pagination Controls */}
       <div className="flex items-center justify-between border-t pt-6">

@@ -28,7 +28,7 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Property Editing' (Protocol in workflow.md)
 
 ## Phase 4: Status Management & Final Polish
-- [ ] Task: Implement Status Toggles and Quick Actions
+- [~] Task: Implement Status Toggles and Quick Actions
     - [ ] Add controls to update property status directly from the table.
 - [ ] Task: Mobile Optimization and Dark Mode Check for Admin
     - [ ] Ensure admin dashboard is usable on small screens and follows dark mode guidelines.
