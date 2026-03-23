@@ -14,7 +14,7 @@
 - [x] Task: Implement "Location" card (Address input and Preview placeholder). (4dcb293)
 - [x] Task: Implement "Details" card (Area, Year Built, Bedrooms, Bathrooms, Parking, Amenities). (4dcb293)
 - [x] Task: Setup `React Hook Form` with `Zod` schema for all fields. (4dcb293)
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: Form Structure' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 2: Form Structure' (226a502)
 
 ## Phase 3: Visual Components (Photos & Layout)
 - [ ] Task: Write failing tests for Photos section and Drag-and-Drop UI.
