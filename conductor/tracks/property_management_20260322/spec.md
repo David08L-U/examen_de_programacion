@@ -7,15 +7,20 @@ Implement a robust property management dashboard for system administrators of Lu
 - **Aesthetics:** Consistent with the project's "Minimalist Luxury" design system.
 - **Components:** High-contrast UI primitives from shadcn/ui.
 - **Imagery:** Focus on high-quality representation of listings.
-
 ## Features
-1. **Property List Table:** A comprehensive view of all listings with sorting and filtering capabilities.
-2. **Add/Edit Property Form:** A streamlined form for listing management with support for high-res image uploads and detailed metadata.
-3. **Property Status Management:** Controls to toggle listings as 'Active', 'Pending', or 'Sold'.
-4. **Data Validation:** Robust input validation to maintain listing integrity.
+1. **Stats Overview Cards:** Three high-level cards showing "Total Listings", "Active Properties", and "Pending Sale" with icons and counts.
+2. **Property Management Table:**
+    - **Property Details:** Image thumbnail, title, address, and specs (Beds, Baths, Sqft).
+    - **Price:** Property price and monthly rental value.
+    - **Status:** Color-coded badges (Active, Pending, Sold).
+    - **Actions:** Edit and Delete icons for each listing.
+3. **Filter & Search:** A "Filter" button to refine the list and an "Add New Property" primary action.
+4. **Pagination:** Navigation for browsing through multiple pages of listings.
+5. **Admin Navbar:** Navigation links (Dashboard, Listings, Tenants, Finance), notifications, and user profile avatar.
 
 ## Technical Requirements
 - **Next.js App Router:** Components in `app/admin/properties/` or `components/admin/`.
-- **shadcn/ui:** `table`, `form`, `input`, `select`, `button`, `dialog`, `badge`.
+- **shadcn/ui:** `card`, `table`, `badge`, `button`, `avatar`, `navigation-menu`, `dialog`, `separator`, `input`, `label`.
+- **Lucide React:** Icons for Bed, Bath, Sqft, Edit, Trash, Notifications, and specific status icons.
 - **TDD:** Comprehensive unit tests for all admin components.
-- **Responsive:** Optimized for desktop-first administration but accessible on mobile.
+- **Responsive:** Mobile-first approach, ensuring the table and cards adapt gracefully.

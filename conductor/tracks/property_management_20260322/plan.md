@@ -1,19 +1,22 @@
 # Track property_management_20260322 Implementation Plan
 
 ## Phase 1: Foundation (Admin Layout & Routing)
-- [ ] Task: Set up admin routing and layout structure
-    - [ ] Create `app/admin/layout.tsx` for admin-specific navigation and aesthetics.
+- [~] Task: Set up admin routing and layout structure
+    - [ ] Create `app/admin/layout.tsx` for admin-specific navigation (Admin Navbar).
     - [ ] Define basic breadcrumb navigation for admin paths.
 - [ ] Task: Install required shadcn/ui admin components
-    - [ ] Install components: `table`, `form`, `dialog`, `skeleton`.
+    - [ ] Install components: `table`, `card`, `badge`, `button`, `avatar`, `navigation-menu`, `dialog`, `separator`, `input`, `label`.
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation' (Protocol in workflow.md)
 
-## Phase 2: Property List (Admin Dashboard)
-- [ ] Task: Implement `PropertyTable` component
-    - [ ] Write tests for property listing (data mapping, pagination, sorting).
-    - [ ] Implement `PropertyTable` with minimalist luxury style.
-- [ ] Task: Add Property Search and Filtering for Admins
-    - [ ] Implement filters by status, type, and price for the admin view.
+## Phase 2: Property List & Dashboard (Visual Alignment)
+- [ ] Task: Implement `StatsOverview` Cards
+    - [ ] Write tests for the stats counters and iconography.
+    - [ ] Implement cards for "Total Listings", "Active Properties", and "Pending Sale".
+- [ ] Task: Implement `PropertyManagementTable`
+    - [ ] Write tests for property listing (details, price, badges, and actions).
+    - [ ] Implement the table to match the visually identified layout.
+- [ ] Task: Add Pagination and Filter Actions
+    - [ ] Implement "Filter" button and pagination controls (Previous/Next).
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Property List' (Protocol in workflow.md)
 
 ## Phase 3: Property Editing (Forms & Validation)
