@@ -19,13 +19,13 @@
     - [ ] Implement "Filter" button and pagination controls (Previous/Next).
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Property List' (Protocol in workflow.md)
 
-## Phase 3: Property Editing (Forms & Validation)
+## Phase 3: Property Editing (Forms & Validation) [checkpoint: 125fd19]
 - [x] Task: Implement `PropertyForm` component c4fef64
     - [ ] Write tests for property creation/edit form with validation rules.
     - [ ] Implement `PropertyForm` with support for metadata and image management.
 - [x] Task: Add Modal Integration for Add/Edit Actions 4d0f78f
     - [ ] Integrate the form into a `Dialog` (modal) for seamless editing experience.
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Property Editing' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 3: Property Editing' (Protocol in workflow.md)
 
 ## Phase 4: Status Management & Final Polish
 - [ ] Task: Implement Status Toggles and Quick Actions
