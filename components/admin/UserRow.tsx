@@ -28,9 +28,8 @@ interface UserRowProps {
  * It includes user details (avatar, name, email, ID), role and status, 
  * performance metrics, and administrative actions.
  * 
- * @param {UserRowProps} props - The component props.
- * @param {User} props.user - The user object to display.
- * @returns {JSX.Element} The rendered user row.
+ * @param props - The component props.
+ * @returns The rendered user row.
  */
 export function UserRow({ user }: UserRowProps) {
   const getRoleIcon = (role: string) => {

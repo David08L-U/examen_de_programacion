@@ -12,10 +12,8 @@ interface UserDirectoryFiltersProps {
  * UserDirectoryFilters component provides the filtering UI for the user directory.
  * Includes role-based tabs and a search bar.
  * 
- * @param {UserDirectoryFiltersProps} props - The component props.
- * @param {Function} props.onRoleChange - Callback for when the role tab changes.
- * @param {Function} props.onSearchChange - Callback for when the search input changes.
- * @returns {JSX.Element} The rendered filters component.
+ * @param props - The component props.
+ * @returns The rendered filters component.
  */
 export function UserDirectoryFilters({ onRoleChange, onSearchChange }: UserDirectoryFiltersProps) {
   return (
@@ -26,13 +24,13 @@ export function UserDirectoryFilters({ onRoleChange, onSearchChange }: UserDirec
             <TabsTrigger value="all" className="px-4 py-2 text-sm">
               All Users
             </TabsTrigger>
-            <TabsTrigger value="agent" className="px-4 py-2 text-sm">
+            <TabsTrigger value="Agent" className="px-4 py-2 text-sm">
               Agents
             </TabsTrigger>
-            <TabsTrigger value="broker" className="px-4 py-2 text-sm">
+            <TabsTrigger value="Broker" className="px-4 py-2 text-sm">
               Brokers
             </TabsTrigger>
-            <TabsTrigger value="admin" className="px-4 py-2 text-sm">
+            <TabsTrigger value="Administrator" className="px-4 py-2 text-sm">
               Admins
             </TabsTrigger>
           </TabsList>
@@ -45,6 +43,7 @@ export function UserDirectoryFilters({ onRoleChange, onSearchChange }: UserDirec
           placeholder="Search users..." 
           className="pl-10 h-10 border-gray-200 focus:border-mosque focus:ring-mosque/20"
           onChange={(e) => onSearchChange(e.target.value)}
+          aria-label="Search users"
         />
       </div>
     </div>

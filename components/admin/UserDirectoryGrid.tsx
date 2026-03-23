@@ -8,9 +8,8 @@ interface UserDirectoryGridProps {
  * UserDirectoryGrid component acts as a responsive container for the user directory rows.
  * It provides a clean, bordered container with shared styles.
  * 
- * @param {UserDirectoryGridProps} props - The component props.
- * @param {React.ReactNode} [props.children] - The child elements (e.g., UserRow components).
- * @returns {JSX.Element} The rendered grid container.
+ * @param props - The component props.
+ * @returns The rendered grid container.
  */
 export function UserDirectoryGrid({ children }: UserDirectoryGridProps) {
   return (

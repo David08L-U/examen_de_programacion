@@ -4,7 +4,7 @@ import React from 'react'
  * UserDirectoryHeader component displays the column labels for the user directory.
  * It is hidden on mobile viewports and only visible on medium and larger screens.
  * 
- * @returns {JSX.Element} The rendered header row.
+ * @returns The rendered header row.
  */
 export function UserDirectoryHeader() {
   return (

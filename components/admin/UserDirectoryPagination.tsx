@@ -18,11 +18,8 @@ interface UserDirectoryPaginationProps {
  * UserDirectoryPagination component provides navigation for the user directory.
  * Includes "showing X of Y" info and Next/Previous controls.
  * 
- * @param {UserDirectoryPaginationProps} props - The component props.
- * @param {number} props.currentPage - The current active page.
- * @param {number} props.totalPages - The total number of pages.
- * @param {Function} props.onPageChange - Callback for when the page changes.
- * @returns {JSX.Element} The rendered pagination component.
+ * @param props - The component props.
+ * @returns The rendered pagination component.
  */
 export function UserDirectoryPagination({ 
   currentPage, 
@@ -47,12 +44,12 @@ export function UserDirectoryPagination({
               className={currentPage <= 1 ? "pointer-events-none opacity-50" : "cursor-pointer"}
             />
           </PaginationItem>
-          
+
           {/* Simple version: only show current page link */}
           <PaginationItem>
             <PaginationLink href="#" isActive>{currentPage}</PaginationLink>
           </PaginationItem>
-          
+
           <PaginationItem>
             <PaginationNext 
               href="#" 
