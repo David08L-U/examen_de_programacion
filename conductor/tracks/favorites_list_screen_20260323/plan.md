@@ -24,13 +24,13 @@ Implement the "Favorites" feature as a standalone page using mock data, followin
 - [x] Task: Implement `useFavorites` to pass tests f71309b
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Data & State Management' (Protocol in workflow.md) d75a04c
 
-### Phase 3: UI Implementation
-- [ ] Task: Ensure required shadcn/ui components are installed (`card`, `button`, `badge`, `select`, `avatar`, `skeleton`).
-- [ ] Task: Implement the "Favorites" page grid using `PropertyCard` components (integrating shadcn `Card`, `Button`, `Badge`).
-- [ ] Task: Implement the "Sort by: Date Added" dropdown using shadcn `Select`.
-- [ ] Task: Implement the "Discover More" card and loading `Skeleton` for empty/loading states.
-- [ ] Task: Add "Book Visit" placeholder functionality (e.g., a simple toast message).
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: UI Implementation' (Protocol in workflow.md)
+### Phase 3: UI Implementation [checkpoint: bcc1f89]
+- [x] Task: Ensure required shadcn/ui components are installed (`card`, `button`, `badge`, `select`, `avatar`, `skeleton`). 8fe9c58
+- [x] Task: Implement the "Favorites" page grid using `PropertyCard` components (integrating shadcn `Card`, `Button`, `Badge`). 8fe9c58
+- [x] Task: Implement the "Sort by: Date Added" dropdown using shadcn `Select`. 8fe9c58
+- [x] Task: Implement the "Discover More" card and loading `Skeleton` for empty/loading states. 8fe9c58
+- [x] Task: Add "Book Visit" placeholder functionality (e.g., a simple toast message). 8fe9c58
+- [x] Task: Conductor - User Manual Verification 'Phase 3: UI Implementation' (Protocol in workflow.md) bcc1f89
 
 ### Phase 4: Refinement & Animations
 - [ ] Task: Add transition/animation effects for property card removal (e.g., using Framer Motion or simple Tailwind transitions).
