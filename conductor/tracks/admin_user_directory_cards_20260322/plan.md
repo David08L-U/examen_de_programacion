@@ -23,8 +23,8 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Layout & Filtering' (Protocol in workflow.md) 039e1d9
 
 ## Phase 4: Pagination & Final Polish
-- [ ] Task: Implement `UserDirectoryPagination` using Shadcn `Pagination`.
-- [ ] Task: Add functionality for "Add User" button (visual placeholder for now).
-- [ ] Task: Final responsive behavior check (stacked cards on mobile, rows on desktop).
-- [ ] Task: Ensure dark mode support and accessibility (ARIA labels).
+- [x] Task: Implement `UserDirectoryPagination` using Shadcn `Pagination`. 10a42df
+- [x] Task: Add functionality for "Add User" button (visual placeholder for now). 10a42df
+- [x] Task: Final responsive behavior check (stacked cards on mobile, rows on desktop). 10a42df
+- [x] Task: Ensure dark mode support and accessibility (ARIA labels). 10a42df
 - [ ] Task: Conductor - User Manual Verification 'Phase 4: Final Polish' (Protocol in workflow.md)
