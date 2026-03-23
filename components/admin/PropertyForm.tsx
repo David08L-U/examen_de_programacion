@@ -285,6 +285,7 @@ export default function PropertyForm({
                 <div key={amenity} className="flex items-center gap-2">
                   <Checkbox
                     id={`amenity-${amenity}`}
+                    aria-label={amenity}
                     checked={currentAmenities.includes(amenity)}
                     onCheckedChange={(checked) => {
                       if (checked) {

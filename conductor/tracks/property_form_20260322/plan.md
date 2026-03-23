@@ -24,8 +24,8 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Visual Components' (1b477c2)
 
 ## Phase 4: Integration & Mobile Polish
-- [ ] Task: Connect all form sections to the main form state.
-- [ ] Task: Write end-to-end tests for a complete property submission flow.
+- [x] Task: Connect all form sections to the main form state. (63dba9e)
+- [~] Task: Write end-to-end tests for a complete property submission flow.
 - [ ] Task: Verify responsive behavior on tablet and desktop.
 - [ ] Task: Final dark mode support check.
 - [ ] Task: Conductor - User Manual Verification 'Phase 4: Integration & Mobile Polish' (Protocol in workflow.md)

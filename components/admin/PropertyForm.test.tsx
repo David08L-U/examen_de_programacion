@@ -50,8 +50,6 @@ describe("PropertyForm", () => {
     };
     render(<PropertyForm onSubmit={mockOnSubmit} initialData={initialData} />);
     const images = screen.getAllByRole("img");
-    // Some components like Avatar or others might also use img, 
-    // but in our current form only gallery should have them
     expect(images.length).toBeGreaterThanOrEqual(2);
   });
 
@@ -73,7 +71,8 @@ describe("PropertyForm", () => {
 
   it("updates amenities when checkboxes are clicked", async () => {
     render(<PropertyForm onSubmit={mockOnSubmit} />);
-    const poolCheckbox = screen.getByLabelText(/Swimming Pool/i);
+    // Use getByRole for checkboxes to avoid ambiguity with hidden inputs
+    const poolCheckbox = screen.getByRole("checkbox", { name: /Swimming Pool/i });
     
     fireEvent.click(poolCheckbox);
     
@@ -99,6 +98,53 @@ describe("PropertyForm", () => {
     await waitFor(() => {
       expect(mockOnSubmit).toHaveBeenCalledWith(expect.objectContaining({
         amenities: expect.not.arrayContaining(["Swimming Pool"])
+      }));
+    });
+  });
+
+  it("submits the form with all fields filled", async () => {
+    render(<PropertyForm onSubmit={mockOnSubmit} />);
+    
+    // Fill Basic Info
+    fireEvent.change(screen.getByLabelText(/Title/i), { target: { value: "Full Test Property" } });
+    
+    // Fill Pricing
+    fireEvent.change(screen.getByLabelText(/Price/i), { target: { value: "5000000" } });
+    
+    // Fill Location
+    fireEvent.change(screen.getByLabelText(/Address/i), { target: { value: "123 Test St" } });
+    fireEvent.change(screen.getByLabelText(/City\/State/i), { target: { value: "Test City, TS" } });
+    
+    // Fill Details
+    fireEvent.change(screen.getByLabelText(/Area/i), { target: { value: "500" } });
+    fireEvent.change(screen.getByLabelText(/Year Built/i), { target: { value: "2020" } });
+    fireEvent.change(screen.getByLabelText("Parking Spots"), { target: { value: "3" } });
+    fireEvent.change(screen.getByLabelText(/Bedrooms/i), { target: { value: "5" } });
+    fireEvent.change(screen.getByLabelText(/Bathrooms/i), { target: { value: "4" } });
+    
+    // Fill Description
+    fireEvent.change(screen.getByLabelText(/Property Description/i), { target: { value: "A wonderful property for testing." } });
+    
+    // Select Amenities
+    fireEvent.click(screen.getByRole("checkbox", { name: /Gym/i }));
+    fireEvent.click(screen.getByRole("checkbox", { name: /Security/i }));
+    
+    const submitButton = screen.getByRole("button", { name: /Save/i });
+    fireEvent.click(submitButton);
+    
+    await waitFor(() => {
+      expect(mockOnSubmit).toHaveBeenCalledWith(expect.objectContaining({
+        title: "Full Test Property",
+        price: 5000000,
+        address: "123 Test St",
+        location: "Test City, TS",
+        area: 500,
+        yearBuilt: 2020,
+        parking: 3,
+        bedrooms: 5,
+        bathrooms: 4,
+        description: "A wonderful property for testing.",
+        amenities: expect.arrayContaining(["Gym", "Security"])
       }));
     });
   });
