@@ -14,8 +14,13 @@
 - **@tailwindcss/postcss (v4+):** Integration with PostCSS for optimized builds and modern CSS support.
 
 ## Linting & Quality
-- **ESLint (v9+):** Enforcing code quality and consistency across the project, using the `eslint-config-next` preset for Next.js-specific rules.
+- **ESLint (v9+):** Enforcing code quality and consistency across the project, using the `eslint-config-next` preset for Next.js-specific rules.    
+
+## Form Management & Validation
+- **React Hook Form:** For efficient, performant form state management and submission handling.
+- **Zod:** For robust, schema-based data validation and TypeScript type safety.
 
 ## Tooling & Workflow
+
 - **Package Manager:** npm (determined from `package-lock.json`).
 - **Runtime:** Node.js (v20+ supported via `@types/node`).
