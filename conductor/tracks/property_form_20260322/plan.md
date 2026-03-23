@@ -16,7 +16,7 @@
 - [x] Task: Setup `React Hook Form` with `Zod` schema for all fields. (4dcb293)
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Form Structure' (226a502)
 
-## Phase 3: Visual Components (Photos & Layout)
+## Phase 3: Visual Components (Photos & Layout) [checkpoint: 0041ac0]
 - [x] Task: Write failing tests for Photos section and Drag-and-Drop UI. (da2c3b0)
 - [x] Task: Implement "Drag and Drop" mock UI for image management. (da2c3b0)
 - [x] Task: Add Pricing and Amenities form sections. (da2c3b0)
