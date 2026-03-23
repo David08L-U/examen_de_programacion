@@ -9,11 +9,11 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation' (a55b519)
 
 ## Phase 2: Form Structure (Basic & Details)
-- [~] Task: Write failing tests for Basic Information and Details sections.
-- [ ] Task: Implement "Basic Information" card (Title, Price, Status, Type).
-- [ ] Task: Implement "Location" card (Address input and Preview placeholder).
-- [ ] Task: Implement "Details" card (Area, Year Built, Bedrooms, Bathrooms, Parking, Amenities).
-- [ ] Task: Setup `React Hook Form` with `Zod` schema for all fields.
+- [x] Task: Write failing tests for Basic Information and Details sections. (4dcb293)
+- [x] Task: Implement "Basic Information" card (Title, Price, Status, Type). (4dcb293)
+- [x] Task: Implement "Location" card (Address input and Preview placeholder). (4dcb293)
+- [x] Task: Implement "Details" card (Area, Year Built, Bedrooms, Bathrooms, Parking, Amenities). (4dcb293)
+- [x] Task: Setup `React Hook Form` with `Zod` schema for all fields. (4dcb293)
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Form Structure' (Protocol in workflow.md)
 
 ## Phase 3: Visual Components (Photos & Layout)
