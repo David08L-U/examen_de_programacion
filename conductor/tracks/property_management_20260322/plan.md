@@ -8,7 +8,7 @@
     - [ ] Install components: `table`, `card`, `badge`, `button`, `avatar`, `navigation-menu`, `dialog`, `separator`, `input`, `label`.
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation' (Protocol in workflow.md)
 
-## Phase 2: Property List & Dashboard (Visual Alignment)
+## Phase 2: Property List & Dashboard (Visual Alignment) [checkpoint: ebe7d48]
 - [x] Task: Implement `StatsOverview` Cards c1380f3
     - [ ] Write tests for the stats counters and iconography.
     - [ ] Implement cards for "Total Listings", "Active Properties", and "Pending Sale".
@@ -17,7 +17,7 @@
     - [ ] Implement the table to match the visually identified layout.
 - [x] Task: Add Pagination and Filter Actions f694504
     - [ ] Implement "Filter" button and pagination controls (Previous/Next).
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: Property List' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 2: Property List' (Protocol in workflow.md)
 
 ## Phase 3: Property Editing (Forms & Validation)
 - [ ] Task: Implement `PropertyForm` component
