@@ -15,7 +15,7 @@
 - [x] Task: Implement `PropertyManagementTable` 1419c9c
     - [ ] Write tests for property listing (details, price, badges, and actions).
     - [ ] Implement the table to match the visually identified layout.
-- [ ] Task: Add Pagination and Filter Actions
+- [~] Task: Add Pagination and Filter Actions
     - [ ] Implement "Filter" button and pagination controls (Previous/Next).
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Property List' (Protocol in workflow.md)
 
