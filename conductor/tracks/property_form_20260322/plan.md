@@ -23,7 +23,7 @@
 - [x] Task: Apply "Minimalist Luxury" styling (white space, typography, brand colors). (da2c3b0)
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Visual Components' (1b477c2)
 
-## Phase 4: Integration & Mobile Polish
+## Phase 4: Integration & Mobile Polish [checkpoint: f349b0f]
 - [x] Task: Connect all form sections to the main form state. (63dba9e)
 - [x] Task: Write end-to-end tests for a complete property submission flow. (43602f0)
 - [x] Task: Verify responsive behavior on tablet and desktop. (43602f0)
