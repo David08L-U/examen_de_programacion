@@ -21,7 +21,7 @@
 - [x] Task: Implement "Drag and Drop" mock UI for image management. (da2c3b0)
 - [x] Task: Add Pricing and Amenities form sections. (da2c3b0)
 - [x] Task: Apply "Minimalist Luxury" styling (white space, typography, brand colors). (da2c3b0)
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Visual Components' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 3: Visual Components' (1b477c2)
 
 ## Phase 4: Integration & Mobile Polish
 - [ ] Task: Connect all form sections to the main form state.
