@@ -6,7 +6,7 @@
 - [x] Task: Set up property form routing and standalone page structure (bc886bf)
     - [ ] Create `app/admin/properties/add/page.tsx` and `[id]/edit/page.tsx`.
     - [ ] Implement layout with the breadcrumb navigation and Header.
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation' (a55b519)
 
 ## Phase 2: Form Structure (Basic & Details)
 - [ ] Task: Write failing tests for Basic Information and Details sections.
