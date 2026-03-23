@@ -1,10 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { User, Search, Heart, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export function Navbar() {
+  const pathname = usePathname();
+
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between">
@@ -19,19 +22,25 @@ export function Navbar() {
         <div className="hidden md:flex items-center gap-8">
           <Link 
             href="/discover" 
-            className="text-sm font-medium transition-colors hover:text-primary"
+            className={`text-sm font-medium transition-colors hover:text-primary ${pathname === '/discover' ? 'text-primary' : 'text-muted-foreground'}`}
           >
             Discover
           </Link>
           <Link 
             href="/collections" 
-            className="text-sm font-medium transition-colors hover:text-primary"
+            className={`text-sm font-medium transition-colors hover:text-primary ${pathname === '/collections' ? 'text-primary' : 'text-muted-foreground'}`}
           >
             Collections
           </Link>
           <Link 
+            href="/favorites" 
+            className={`text-sm font-medium transition-colors hover:text-primary ${pathname === '/favorites' ? 'text-primary border-b-2 border-primary py-5' : 'text-muted-foreground py-5'}`}
+          >
+            Saved Homes
+          </Link>
+          <Link 
             href="/about" 
-            className="text-sm font-medium transition-colors hover:text-primary"
+            className={`text-sm font-medium transition-colors hover:text-primary ${pathname === '/about' ? 'text-primary' : 'text-muted-foreground'}`}
           >
             About
           </Link>
@@ -45,8 +54,10 @@ export function Navbar() {
           <Button variant="ghost" size="icon">
             <Search className="h-5 w-5" />
           </Button>
-          <Button variant="ghost" size="icon">
-            <Heart className="h-5 w-5" />
+          <Button variant="ghost" size="icon" asChild>
+            <Link href="/favorites">
+              <Heart className={`h-5 w-5 ${pathname === '/favorites' ? 'fill-primary text-primary' : ''}`} />
+            </Link>
           </Button>
           <Button variant="ghost" size="icon" aria-label="Profile">
             <User className="h-5 w-5" />
