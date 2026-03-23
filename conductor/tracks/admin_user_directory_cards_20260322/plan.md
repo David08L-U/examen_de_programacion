@@ -1,30 +1,30 @@
 # Implementation Plan: Admin User Directory Cards
 
-## Phase 1: Foundation (Data & Basic Card)
-- [ ] Task: Define mock user data structure and constants.
-- [ ] Task: Write failing tests for the `UserCard` component.
-- [ ] Task: Implement the `UserCard` component with "Minimalist Luxury" styling.
-    - [ ] Display name, avatar, role, and status.
-    - [ ] Show performance metrics (Properties, Sales YTD).
-    - [ ] Apply brand colors: Mosque, Nordic, and Clear Day.
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation' (Protocol in workflow.md)
+## Phase 1: Setup & Foundation
+- [x] Task: Install missing `shadcn/ui` components: `dropdown-menu`, `tabs`, `pagination`. 1dc6139
+- [ ] Task: Define mock user data structure and constants (including roles, status, and performance metrics).
+- [ ] Task: Create a base `UserRow` component structure (failing tests first).
 
-## Phase 2: Layout & Directory Container
-- [ ] Task: Write failing tests for the responsive `UserDirectoryGrid`.
-- [ ] Task: Implement the `UserDirectoryGrid` component.
-    - [ ] Responsive grid (1 col mobile, 3+ col desktop).
-    - [ ] Integrate `UserCard` components.
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: Layout' (Protocol in workflow.md)
+## Phase 2: User Row Implementation
+- [ ] Task: Implement `UserRow` component using Shadcn primitives:
+    - [ ] `Avatar` with status indicator (dot).
+    - [ ] `Badge` for User ID and Role.
+    - [ ] Role and Status labels with icons (e.g., Lucide-react).
+    - [ ] Performance columns (Properties, Sales YTD).
+    - [ ] `DropdownMenu` for the "Change Role" button with role icons and "Suspend User" action.
+- [ ] Task: Apply "Minimalist Luxury" styling using project colors (Mosque, Nordic, Clear Day).
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: User Row' (Protocol in workflow.md)
 
-## Phase 3: Role Management & Filtering
-- [ ] Task: Write failing tests for Role Tabs filtering.
-- [ ] Task: Implement `RoleTabs` component and filtering logic.
-- [ ] Task: Write failing tests for the "Change Role" dropdown.
-- [ ] Task: Implement `RoleDropdown` with "Suspend User" action.
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Interactivity' (Protocol in workflow.md)
+## Phase 3: Directory Layout & Filtering
+- [ ] Task: Implement `UserDirectoryHeader` for column labels (User Details, Role & Status, Performance, Actions).
+- [ ] Task: Implement `UserDirectoryGrid` (responsive container for `UserRow` components).
+- [ ] Task: Integrate `Tabs` for role-based filtering (All Users, Agents, Brokers, Admins).
+- [ ] Task: Implement `SearchBar` using Shadcn `Input` with search icon.
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Layout & Filtering' (Protocol in workflow.md)
 
-## Phase 4: Pagination & Mobile Polish
-- [ ] Task: Write failing tests for the `DirectoryPagination` component.
-- [ ] Task: Implement `DirectoryPagination` component.
-- [ ] Task: Final responsive behavior check and dark mode support.
+## Phase 4: Pagination & Final Polish
+- [ ] Task: Implement `UserDirectoryPagination` using Shadcn `Pagination`.
+- [ ] Task: Add functionality for "Add User" button (visual placeholder for now).
+- [ ] Task: Final responsive behavior check (stacked cards on mobile, rows on desktop).
+- [ ] Task: Ensure dark mode support and accessibility (ARIA labels).
 - [ ] Task: Conductor - User Manual Verification 'Phase 4: Final Polish' (Protocol in workflow.md)
