@@ -30,6 +30,6 @@
 ## Phase 4: Status Management & Final Polish
 - [x] Task: Implement Status Toggles and Quick Actions 7c260e5
     - [ ] Add controls to update property status directly from the table.
-- [ ] Task: Mobile Optimization and Dark Mode Check for Admin
+- [~] Task: Mobile Optimization and Dark Mode Check for Admin
     - [ ] Ensure admin dashboard is usable on small screens and follows dark mode guidelines.
 - [ ] Task: Conductor - User Manual Verification 'Phase 4: Status Management & Final Polish' (Protocol in workflow.md)

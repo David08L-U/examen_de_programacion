@@ -35,8 +35,9 @@ export default function PropertyManagementTable({ properties, onEdit, onDelete }
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border overflow-hidden">
-      <Table>
+    <div className="bg-white rounded-lg shadow-sm border overflow-hidden overflow-x-auto">
+      <div className="min-w-[800px]">
+        <Table>
         <TableHeader className="bg-gray-50/50">
           <TableRow>
             <TableHead className="text-[10px] font-bold tracking-wider text-[#5C706D] uppercase py-4 pl-6">
@@ -135,6 +136,7 @@ export default function PropertyManagementTable({ properties, onEdit, onDelete }
           )}
         </TableBody>
       </Table>
+      </div>
     </div>
   );
 }
