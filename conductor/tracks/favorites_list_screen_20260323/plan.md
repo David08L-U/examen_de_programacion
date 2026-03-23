@@ -12,10 +12,10 @@ Implement the "Favorites" feature as a standalone page using mock data, followin
 
 ## Implementation Steps
 
-### Phase 1: Setup & Routing
+### Phase 1: Setup & Routing [checkpoint: b84e0ac]
 - [x] Task: Create `app/favorites/page.tsx` with basic layout (Navbar, Header, Footer) 9608076
 - [x] Task: Update `components/Navbar.tsx` to include a link to the "Favorites" page (active state if on that route) 9608076
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Setup & Routing' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Setup & Routing' (Protocol in workflow.md) b84e0ac
 
 ### Phase 2: Data & State Management
 - [ ] Task: Update `lib/mock-data.ts` to include a `getFavorites()` function or flag properties as favorites.
