@@ -1,4 +1,58 @@
 import { Property } from '@/types/property';
+import { User } from '@/types/user';
+
+export const mockUsers: User[] = [
+  {
+    id: 'USR-2941',
+    name: 'Sarah Miller',
+    email: 'sarah.miller@luxuryestates.com',
+    role: 'Broker',
+    status: 'Active',
+    avatar: 'https://i.pravatar.cc/150?u=USR-2941',
+    properties: 24,
+    salesYTD: 4200000,
+  },
+  {
+    id: 'USR-8821',
+    name: 'Marcus Chen',
+    email: 'marcus.chen@luxuryestates.com',
+    role: 'Agent',
+    status: 'Away',
+    avatar: 'https://i.pravatar.cc/150?u=USR-8821',
+    properties: 8,
+    salesYTD: 1800000,
+  },
+  {
+    id: 'USR-1029',
+    name: 'Elias Thorne',
+    email: 'elias.thorne@luxuryestates.com',
+    role: 'Administrator',
+    status: 'Active',
+    avatar: 'https://i.pravatar.cc/150?u=USR-1029',
+    properties: 0,
+    accessLevel: 'Level 5',
+  },
+  {
+    id: 'USR-3310',
+    name: 'Anna Koval',
+    email: 'anna.k@luxuryestates.com',
+    role: 'Viewer',
+    status: 'Inactive',
+    avatar: 'https://i.pravatar.cc/150?u=USR-3310',
+    properties: 0,
+    lastLogin: '2mo ago',
+  },
+  {
+    id: 'USR-9942',
+    name: "David O'Conner",
+    email: 'david.o@luxuryestates.com',
+    role: 'Agent',
+    status: 'Active',
+    avatar: 'https://i.pravatar.cc/150?u=USR-9942',
+    properties: 14,
+    salesYTD: 3100000,
+  }
+];
 
 export const mockProperties: Property[] = [
   {
