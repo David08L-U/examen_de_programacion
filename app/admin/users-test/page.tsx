@@ -1,9 +1,13 @@
 "use client"
 
+import { useState } from "react"
 import { UserRow } from "@/components/admin/UserRow"
+import { UserDirectoryHeader } from "@/components/admin/UserDirectoryHeader"
+import { UserDirectoryGrid } from "@/components/admin/UserDirectoryGrid"
+import { UserDirectoryFilters } from "@/components/admin/UserDirectoryFilters"
 import { User } from "@/types/user"
 
-const mockUsers: User[] = [
+const initialUsers: User[] = [
   {
     id: "USR-2941",
     name: "Sarah Miller",
@@ -47,23 +51,48 @@ const mockUsers: User[] = [
 ]
 
 export default function UsersTestPage() {
+  const [role, setRole] = useState("all")
+  const [search, setSearch] = useState("")
+
+  const filteredUsers = initialUsers.filter(user => {
+    const matchesRole = role === "all" || user.role.toLowerCase() === role
+    const matchesSearch = user.name.toLowerCase().includes(search.toLowerCase()) || 
+                          user.email.toLowerCase().includes(search.toLowerCase())
+    return matchesRole && matchesSearch
+  })
+
   return (
-    <div className="p-8 space-y-4 max-w-5xl mx-auto">
-      <h1 className="text-2xl font-bold mb-8 text-nordic">User Row Component Test</h1>
-      <div className="border border-gray-100 rounded-lg overflow-hidden shadow-sm">
-        {mockUsers.map(user => (
-          <UserRow key={user.id} user={user} />
-        ))}
+    <div className="p-8 max-w-5xl mx-auto min-h-screen bg-white">
+      <div className="flex items-end justify-between mb-8">
+        <div>
+          <h1 className="text-3xl font-bold text-nordic mb-2">Users Directory</h1>
+          <p className="text-gray-500">Manage platform users, roles, and administrative permissions.</p>
+        </div>
+      </div>
+
+      <UserDirectoryFilters 
+        onRoleChange={setRole} 
+        onSearchChange={setSearch} 
+      />
+
+      <div className="mt-4">
+        <UserDirectoryHeader />
+        <UserDirectoryGrid>
+          {filteredUsers.length > 0 ? (
+            filteredUsers.map(user => (
+              <UserRow key={user.id} user={user} />
+            ))
+          ) : null}
+        </UserDirectoryGrid>
       </div>
       
       <div className="mt-12 p-6 bg-clear-day rounded-lg border border-mosque/20">
-        <h2 className="text-lg font-semibold text-mosque mb-2">Design Verification Checklist:</h2>
+        <h2 className="text-lg font-semibold text-mosque mb-2">Design Verification Checklist (Phase 3):</h2>
         <ul className="list-disc ml-5 space-y-2 text-nordic/80 text-sm">
-          <li><strong>Minimalist Luxury:</strong> Generous padding, clean typography, subtle borders.</li>
-          <li><strong>Brand Colors:</strong> Mosque (#006655) for icons/buttons, Clear Day background on hover.</li>
-          <li><strong>Responsiveness:</strong> Cards should stack on mobile, rows on desktop.</li>
-          <li><strong>Components:</strong> Avatar with status dot, Badges for IDs, Role icons.</li>
-          <li><strong>Interactions:</strong> "Change Role" button with dropdown menu.</li>
+          <li><strong>Layout:</strong> Proper spacing between filters, header, and grid.</li>
+          <li><strong>Header:</strong> Columns align with the UserRow content on desktop.</li>
+          <li><strong>Filtering:</strong> Role tabs and Search bar should filter the users list (simulated here).</li>
+          <li><strong>Empty State:</strong> If no users match search, an empty state message should appear.</li>
         </ul>
       </div>
     </div>

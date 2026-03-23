@@ -16,10 +16,10 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 2: User Row' (Protocol in workflow.md) 22bcda4
 
 ## Phase 3: Directory Layout & Filtering
-- [ ] Task: Implement `UserDirectoryHeader` for column labels (User Details, Role & Status, Performance, Actions).
-- [ ] Task: Implement `UserDirectoryGrid` (responsive container for `UserRow` components).
-- [ ] Task: Integrate `Tabs` for role-based filtering (All Users, Agents, Brokers, Admins).
-- [ ] Task: Implement `SearchBar` using Shadcn `Input` with search icon.
+- [x] Task: Implement `UserDirectoryHeader` for column labels (User Details, Role & Status, Performance, Actions). 5f667bb
+- [x] Task: Implement `UserDirectoryGrid` (responsive container for `UserRow` components). 5f667bb
+- [x] Task: Integrate `Tabs` for role-based filtering (All Users, Agents, Brokers, Admins). 5f667bb
+- [x] Task: Implement `SearchBar` using Shadcn `Input` with search icon. 5f667bb
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Layout & Filtering' (Protocol in workflow.md)
 
 ## Phase 4: Pagination & Final Polish
