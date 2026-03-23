@@ -5,7 +5,10 @@ import { UserRow } from "@/components/admin/UserRow"
 import { UserDirectoryHeader } from "@/components/admin/UserDirectoryHeader"
 import { UserDirectoryGrid } from "@/components/admin/UserDirectoryGrid"
 import { UserDirectoryFilters } from "@/components/admin/UserDirectoryFilters"
+import { UserDirectoryPagination } from "@/components/admin/UserDirectoryPagination"
 import { User } from "@/types/user"
+import { Button } from "@/components/ui/button"
+import { Plus } from "lucide-react"
 
 const initialUsers: User[] = [
   {
@@ -53,6 +56,7 @@ const initialUsers: User[] = [
 export default function UsersTestPage() {
   const [role, setRole] = useState("all")
   const [search, setSearch] = useState("")
+  const [page, setPage] = useState(1)
 
   const filteredUsers = initialUsers.filter(user => {
     const matchesRole = role === "all" || user.role.toLowerCase() === role
@@ -63,11 +67,15 @@ export default function UsersTestPage() {
 
   return (
     <div className="p-8 max-w-5xl mx-auto min-h-screen bg-white">
-      <div className="flex items-end justify-between mb-8">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
           <h1 className="text-3xl font-bold text-nordic mb-2">Users Directory</h1>
           <p className="text-gray-500">Manage platform users, roles, and administrative permissions.</p>
         </div>
+        <Button className="bg-mosque hover:bg-mosque/90 text-white flex items-center gap-2">
+          <Plus className="h-4 w-4" />
+          Add User
+        </Button>
       </div>
 
       <UserDirectoryFilters 
@@ -85,14 +93,21 @@ export default function UsersTestPage() {
           ) : null}
         </UserDirectoryGrid>
       </div>
+
+      <UserDirectoryPagination 
+        currentPage={page} 
+        totalPages={3} 
+        onPageChange={setPage} 
+      />
       
       <div className="mt-12 p-6 bg-clear-day rounded-lg border border-mosque/20">
-        <h2 className="text-lg font-semibold text-mosque mb-2">Design Verification Checklist (Phase 3):</h2>
+        <h2 className="text-lg font-semibold text-mosque mb-2">Design Verification Checklist (Final):</h2>
         <ul className="list-disc ml-5 space-y-2 text-nordic/80 text-sm">
-          <li><strong>Layout:</strong> Proper spacing between filters, header, and grid.</li>
-          <li><strong>Header:</strong> Columns align with the UserRow content on desktop.</li>
-          <li><strong>Filtering:</strong> Role tabs and Search bar should filter the users list (simulated here).</li>
-          <li><strong>Empty State:</strong> If no users match search, an empty state message should appear.</li>
+          <li><strong>Layout:</strong> Full directory view with filters, header, grid, and pagination.</li>
+          <li><strong>Add User:</strong> Button styled with Mosque color at the top right.</li>
+          <li><strong>Pagination:</strong> Shows current page and allows Next/Previous navigation.</li>
+          <li><strong>Dark Mode:</strong> All components should support dark mode (Shadcn default).</li>
+          <li><strong>Accessibility:</strong> ARIA labels and semantic HTML (row, navigation, buttons).</li>
         </ul>
       </div>
     </div>
