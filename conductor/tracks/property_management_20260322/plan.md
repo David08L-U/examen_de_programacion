@@ -20,7 +20,7 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Property List' (Protocol in workflow.md)
 
 ## Phase 3: Property Editing (Forms & Validation)
-- [ ] Task: Implement `PropertyForm` component
+- [x] Task: Implement `PropertyForm` component c4fef64
     - [ ] Write tests for property creation/edit form with validation rules.
     - [ ] Implement `PropertyForm` with support for metadata and image management.
 - [ ] Task: Add Modal Integration for Add/Edit Actions
