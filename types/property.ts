@@ -13,6 +13,8 @@ export interface Property {
   bedrooms: number;
   bathrooms: number;
   area: number;
+  yearBuilt?: number;
+  parking?: number;
   images: string[];
   description: string;
   amenities: string[];

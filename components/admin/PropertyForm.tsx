@@ -1,8 +1,49 @@
+"use client";
+
+import React from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import { Property, PropertyType, ListingStatus } from "@/types/property";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Property, PropertyType, ListingStatus } from "@/types/property";
-import { useState } from "react";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/components/ui/field";
+
+const formSchema = z.object({
+  title: z.string().min(1, "Title is required"),
+  price: z.number().positive("Price must be positive"),
+  location: z.string().min(1, "Location is required"),
+  address: z.string().min(1, "Address is required"),
+  type: z.enum(['Residential', 'Commercial', 'Land', 'Industrial', 'Villa', 'Penthouse', 'House'] as const),
+  status: z.enum(['FOR SALE', 'FOR RENT', 'Exclusive', 'New Arrival', 'Featured'] as const),
+  bedrooms: z.number().min(0),
+  bathrooms: z.number().min(0),
+  area: z.number().positive("Area must be positive"),
+  yearBuilt: z.number().optional(),
+  parking: z.number().min(0).optional(),
+  description: z.string().optional(),
+  amenities: z.array(z.string()).default([]),
+});
+
+type FormValues = z.infer<typeof formSchema>;
 
 interface PropertyFormProps {
   initialData?: Partial<Property>;
@@ -10,134 +51,292 @@ interface PropertyFormProps {
   onCancel?: () => void;
 }
 
-export default function PropertyForm({ initialData, onSubmit, onCancel }: PropertyFormProps) {
-  const [formData, setFormData] = useState<Partial<Property>>({
-    title: initialData?.title || "",
-    price: initialData?.price || 0,
-    location: initialData?.location || "",
-    address: initialData?.address || "",
-    type: initialData?.type || "House",
-    status: initialData?.status || "FOR SALE",
-    bedrooms: initialData?.bedrooms || 0,
-    bathrooms: initialData?.bathrooms || 0,
-    area: initialData?.area || 0,
-    images: initialData?.images || [],
-    description: initialData?.description || "",
-    amenities: initialData?.amenities || [],
+const propertyTypes: PropertyType[] = ['Residential', 'Commercial', 'Land', 'Industrial', 'Villa', 'Penthouse', 'House'];
+const listingStatuses: ListingStatus[] = ['FOR SALE', 'FOR RENT', 'Exclusive', 'New Arrival', 'Featured'];
+const availableAmenities = [
+  "Swimming Pool",
+  "Garden",
+  "AC",
+  "Smart Home",
+  "Gym",
+  "Security",
+  "Parking",
+];
+
+export default function PropertyForm({
+  initialData,
+  onSubmit,
+  onCancel,
+}: PropertyFormProps) {
+  const form = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      title: initialData?.title || "",
+      price: initialData?.price || 0,
+      location: initialData?.location || "",
+      address: initialData?.address || "",
+      type: (initialData?.type as any) || "House",
+      status: (initialData?.status as any) || "FOR SALE",
+      bedrooms: initialData?.bedrooms || 0,
+      bathrooms: initialData?.bathrooms || 0,
+      area: initialData?.area || 0,
+      yearBuilt: initialData?.yearBuilt || new Date().getFullYear(),
+      parking: initialData?.parking || 0,
+      description: initialData?.description || "",
+      amenities: initialData?.amenities || [],
+    },
   });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value, type } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: type === "number" ? parseFloat(value) : value,
-    }));
-  };
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    watch,
+    formState: { errors, isSubmitting },
+  } = form;
 
-  const handleStatusChange = (status: ListingStatus) => {
-    setFormData((prev) => ({ ...prev, status }));
-  };
+  const currentAmenities = watch("amenities");
 
-  const handleTypeChange = (type: PropertyType) => {
-    setFormData((prev) => ({ ...prev, type }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    onSubmit(formData);
+  const onFormSubmit = (data: FormValues) => {
+    onSubmit(data);
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <div className="grid gap-4 md:grid-cols-2">
-        <div className="space-y-2">
-          <Label htmlFor="title">Title</Label>
-          <Input
-            id="title"
-            name="title"
-            value={formData.title}
-            onChange={handleChange}
-            placeholder="Property Title"
-            required
-            className="border-gray-200"
-          />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="price">Price ($)</Label>
-          <Input
-            id="price"
-            name="price"
-            type="number"
-            value={formData.price}
-            onChange={handleChange}
-            placeholder="1500000"
-            required
-            className="border-gray-200"
-          />
-        </div>
-      </div>
+    <form onSubmit={handleSubmit(onFormSubmit)} className="space-y-8">
+      {/* Basic Information Section */}
+      <Card className="border-gray-100 shadow-sm">
+        <CardHeader>
+          <CardTitle className="text-lg font-bold text-[#19322F]">Basic Information</CardTitle>
+        </CardHeader>
+        <CardContent className="grid gap-6 md:grid-cols-2">
+          <Field data-invalid={!!errors.title}>
+            <FieldLabel htmlFor="title">Title *</FieldLabel>
+            <Input
+              id="title"
+              {...register("title")}
+              placeholder="e.g. Modern Villa in Malibu"
+              className="border-gray-200"
+            />
+            <FieldError errors={[errors.title]} />
+          </Field>
 
-      <div className="space-y-2">
-        <Label htmlFor="location">Location</Label>
-        <Input
-          id="location"
-          name="location"
-          value={formData.location}
-          onChange={handleChange}
-          placeholder="City, State"
-          required
-          className="border-gray-200"
-        />
-      </div>
+          <Field data-invalid={!!errors.price}>
+            <FieldLabel htmlFor="price">Price ($) *</FieldLabel>
+            <Input
+              id="price"
+              type="number"
+              {...register("price", { valueAsNumber: true })}
+              placeholder="1500000"
+              className="border-gray-200"
+            />
+            <FieldError errors={[errors.price]} />
+          </Field>
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <div className="space-y-2">
-          <Label htmlFor="bedrooms">Bedrooms</Label>
-          <Input
-            id="bedrooms"
-            name="bedrooms"
-            type="number"
-            value={formData.bedrooms}
-            onChange={handleChange}
-            required
-            className="border-gray-200"
-          />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="bathrooms">Bathrooms</Label>
-          <Input
-            id="bathrooms"
-            name="bathrooms"
-            type="number"
-            step="0.5"
-            value={formData.bathrooms}
-            onChange={handleChange}
-            required
-            className="border-gray-200"
-          />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="area">Area (sqft)</Label>
-          <Input
-            id="area"
-            name="area"
-            type="number"
-            value={formData.area}
-            onChange={handleChange}
-            required
-            className="border-gray-200"
-          />
-        </div>
-      </div>
+          <Field>
+            <FieldLabel htmlFor="status">Listing Status</FieldLabel>
+            <Select
+              defaultValue={form.getValues("status")}
+              onValueChange={(val) => setValue("status", val as any)}
+            >
+              <SelectTrigger id="status" className="border-gray-200">
+                <SelectValue placeholder="Select status" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {listingStatuses.map((status) => (
+                    <SelectItem key={status} value={status}>
+                      {status}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </Field>
 
-      <div className="flex justify-end gap-3 pt-4">
+          <Field>
+            <FieldLabel htmlFor="type">Property Type</FieldLabel>
+            <Select
+              defaultValue={form.getValues("type")}
+              onValueChange={(val) => setValue("type", val as any)}
+            >
+              <SelectTrigger id="type" className="border-gray-200">
+                <SelectValue placeholder="Select type" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {propertyTypes.map((type) => (
+                    <SelectItem key={type} value={type}>
+                      {type}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </Field>
+        </CardContent>
+      </Card>
+
+      {/* Location Section */}
+      <Card className="border-gray-100 shadow-sm">
+        <CardHeader>
+          <CardTitle className="text-lg font-bold text-[#19322F]">Location</CardTitle>
+        </CardHeader>
+        <CardContent className="grid gap-6">
+          <Field data-invalid={!!errors.address}>
+            <FieldLabel htmlFor="address">Address *</FieldLabel>
+            <Input
+              id="address"
+              {...register("address")}
+              placeholder="Full street address"
+              className="border-gray-200"
+            />
+            <FieldError errors={[errors.address]} />
+          </Field>
+
+          <Field data-invalid={!!errors.location}>
+            <FieldLabel htmlFor="location">City/State *</FieldLabel>
+            <Input
+              id="location"
+              {...register("location")}
+              placeholder="e.g. Los Angeles, CA"
+              className="border-gray-200"
+            />
+            <FieldError errors={[errors.location]} />
+          </Field>
+        </CardContent>
+      </Card>
+
+      {/* Details Section */}
+      <Card className="border-gray-100 shadow-sm">
+        <CardHeader>
+          <CardTitle className="text-lg font-bold text-[#19322F]">Details</CardTitle>
+        </CardHeader>
+        <CardContent className="grid gap-6 md:grid-cols-3">
+          <Field data-invalid={!!errors.area}>
+            <FieldLabel htmlFor="area">Area (m²) *</FieldLabel>
+            <Input
+              id="area"
+              type="number"
+              {...register("area", { valueAsNumber: true })}
+              placeholder="350"
+              className="border-gray-200"
+            />
+            <FieldError errors={[errors.area]} />
+          </Field>
+
+          <Field>
+            <FieldLabel htmlFor="yearBuilt">Year Built</FieldLabel>
+            <Input
+              id="yearBuilt"
+              type="number"
+              {...register("yearBuilt", { valueAsNumber: true })}
+              placeholder="2024"
+              className="border-gray-200"
+            />
+          </Field>
+
+          <Field>
+            <FieldLabel htmlFor="parking">Parking Spots</FieldLabel>
+            <Input
+              id="parking"
+              type="number"
+              {...register("parking", { valueAsNumber: true })}
+              placeholder="2"
+              className="border-gray-200"
+            />
+          </Field>
+
+          <Field>
+            <FieldLabel htmlFor="bedrooms">Bedrooms</FieldLabel>
+            <Input
+              id="bedrooms"
+              type="number"
+              {...register("bedrooms", { valueAsNumber: true })}
+              className="border-gray-200"
+            />
+          </Field>
+
+          <Field>
+            <FieldLabel htmlFor="bathrooms">Bathrooms</FieldLabel>
+            <Input
+              id="bathrooms"
+              type="number"
+              step="0.5"
+              {...register("bathrooms", { valueAsNumber: true })}
+              className="border-gray-200"
+            />
+          </Field>
+        </CardContent>
+        <CardContent className="pt-0">
+          <Field>
+            <FieldLabel>Amenities</FieldLabel>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-2">
+              {availableAmenities.map((amenity) => (
+                <div key={amenity} className="flex items-center gap-2">
+                  <Checkbox
+                    id={`amenity-${amenity}`}
+                    checked={currentAmenities.includes(amenity)}
+                    onCheckedChange={(checked) => {
+                      if (checked) {
+                        setValue("amenities", [...currentAmenities, amenity]);
+                      } else {
+                        setValue(
+                          "amenities",
+                          currentAmenities.filter((a) => a !== amenity)
+                        );
+                      }
+                    }}
+                  />
+                  <Label
+                    htmlFor={`amenity-${amenity}`}
+                    className="text-sm font-normal cursor-pointer"
+                  >
+                    {amenity}
+                  </Label>
+                </div>
+              ))}
+            </div>
+          </Field>
+        </CardContent>
+      </Card>
+
+      {/* Description Section */}
+      <Card className="border-gray-100 shadow-sm">
+        <CardHeader>
+          <CardTitle className="text-lg font-bold text-[#19322F]">Description</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Field>
+            <FieldLabel htmlFor="description">Property Description</FieldLabel>
+            <Textarea
+              id="description"
+              {...register("description")}
+              placeholder="Describe the unique features of this property..."
+              className="min-h-[150px] border-gray-200"
+            />
+          </Field>
+        </CardContent>
+      </Card>
+
+      {/* Form Actions */}
+      <div className="flex justify-end gap-3 pt-6 border-t">
         {onCancel && (
-          <Button type="button" variant="outline" onClick={onCancel}>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={onCancel}
+            disabled={isSubmitting}
+            className="border-gray-200 text-[#19322F]"
+          >
             Cancel
           </Button>
         )}
-        <Button type="submit" className="bg-[#006655] hover:bg-[#005244] text-white">
-          Save Property
+        <Button
+          type="submit"
+          disabled={isSubmitting}
+          className="bg-[#006655] hover:bg-[#005244] text-white px-8"
+        >
+          {isSubmitting ? "Saving..." : "Save Property"}
         </Button>
       </div>
     </form>

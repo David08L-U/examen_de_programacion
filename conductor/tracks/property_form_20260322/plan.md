@@ -9,7 +9,7 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation' (a55b519)
 
 ## Phase 2: Form Structure (Basic & Details)
-- [ ] Task: Write failing tests for Basic Information and Details sections.
+- [~] Task: Write failing tests for Basic Information and Details sections.
 - [ ] Task: Implement "Basic Information" card (Title, Price, Status, Type).
 - [ ] Task: Implement "Location" card (Address input and Preview placeholder).
 - [ ] Task: Implement "Details" card (Area, Year Built, Bedrooms, Bathrooms, Parking, Amenities).
