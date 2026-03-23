@@ -28,3 +28,6 @@
 - [x] Task: Final responsive behavior check (stacked cards on mobile, rows on desktop). 10a42df
 - [x] Task: Ensure dark mode support and accessibility (ARIA labels). 10a42df
 - [x] Task: Conductor - User Manual Verification 'Phase 4: Final Polish' (Protocol in workflow.md) 6389431
+
+## Phase: Review Fixes
+- [x] Task: Apply review suggestions c1db6c5
