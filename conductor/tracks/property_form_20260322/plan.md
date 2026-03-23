@@ -3,7 +3,7 @@
 ## Phase 1: Foundation (Routing & Navigation)
 - [x] Task: Install identified shadcn/ui components (4833d3c)
     - [ ] Run `npx shadcn@latest add card input textarea select button label checkbox avatar breadcrumb separator form`.
-- [~] Task: Set up property form routing and standalone page structure
+- [x] Task: Set up property form routing and standalone page structure (bc886bf)
     - [ ] Create `app/admin/properties/add/page.tsx` and `[id]/edit/page.tsx`.
     - [ ] Implement layout with the breadcrumb navigation and Header.
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation' (Protocol in workflow.md)
