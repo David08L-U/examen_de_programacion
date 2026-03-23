@@ -32,10 +32,10 @@ Implement the "Favorites" feature as a standalone page using mock data, followin
 - [x] Task: Add "Book Visit" placeholder functionality (e.g., a simple toast message). 8fe9c58
 - [x] Task: Conductor - User Manual Verification 'Phase 3: UI Implementation' (Protocol in workflow.md) bcc1f89
 
-### Phase 4: Refinement & Animations
-- [ ] Task: Add transition/animation effects for property card removal (e.g., using Framer Motion or simple Tailwind transitions).
-- [ ] Task: Ensure mobile responsiveness matches the design in `prd/resourses/favorites_list_screen/code.html`.
-- [ ] Task: Conductor - User Manual Verification 'Phase 4: Refinement & Animations' (Protocol in workflow.md)
+### Phase 4: Refinement & Animations [checkpoint: 7775b78]
+- [x] Task: Add transition/animation effects for property card removal (e.g., using Framer Motion or simple Tailwind transitions). 0ab2a64
+- [x] Task: Ensure mobile responsiveness matches the design in `prd/resourses/favorites_list_screen/code.html`. 0ab2a64
+- [x] Task: Conductor - User Manual Verification 'Phase 4: Refinement & Animations' (Protocol in workflow.md) 7775b78
 
 ## Verification & Testing
 - **Unit Tests:** `useFavorites` hook, `PropertyCard` interactions.
