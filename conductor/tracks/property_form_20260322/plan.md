@@ -8,7 +8,7 @@
     - [ ] Implement layout with the breadcrumb navigation and Header.
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation' (a55b519)
 
-## Phase 2: Form Structure (Basic & Details)
+## Phase 2: Form Structure (Basic & Details) [checkpoint: f1a284c]
 - [x] Task: Write failing tests for Basic Information and Details sections. (4dcb293)
 - [x] Task: Implement "Basic Information" card (Title, Price, Status, Type). (4dcb293)
 - [x] Task: Implement "Location" card (Address input and Preview placeholder). (4dcb293)
