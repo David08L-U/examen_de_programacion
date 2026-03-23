@@ -9,6 +9,7 @@ import { Grid, List } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card } from '@/components/ui/card';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export default function FavoritesPage() {
   const { favorites, removeFavorite, sortFavorites } = useFavorites();
@@ -68,29 +69,40 @@ export default function FavoritesPage() {
             ))}
           </div>
         ) : favorites.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {favorites.map((property) => (
-              <div key={property.id} className="transition-all duration-500">
-                <PropertyCard
-                  property={property}
-                  isFavorite={true}
-                  onFavoriteToggle={removeFavorite}
-                  actionText="Book Visit"
-                  onActionClick={handleActionClick}
-                />
-              </div>
-            ))}
-            <Card className="flex flex-col items-center justify-center min-h-[400px] border-2 border-dashed border-primary/30 bg-primary/5 hover:border-primary transition-colors text-center p-6">
-              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 text-primary">
-                <Grid className="h-8 w-8" />
-              </div>
-              <h3 className="text-xl font-bold mb-2">Discover More</h3>
-              <p className="text-muted-foreground text-sm mb-6 max-w-[200px]">Find more properties that match your lifestyle.</p>
-              <Button asChild>
-                <Link href="/">Browse Listings</Link>
-              </Button>
-            </Card>
-          </div>
+          <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <AnimatePresence mode="popLayout">
+              {favorites.map((property) => (
+                <motion.div 
+                  key={property.id} 
+                  layout
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <PropertyCard
+                    property={property}
+                    isFavorite={true}
+                    onFavoriteToggle={removeFavorite}
+                    actionText="Book Visit"
+                    onActionClick={handleActionClick}
+                  />
+                </motion.div>
+              ))}
+              <motion.div layout>
+                <Card className="flex flex-col items-center justify-center min-h-[400px] border-2 border-dashed border-primary/30 bg-primary/5 hover:border-primary transition-colors text-center p-6 h-full">
+                  <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 text-primary">
+                    <Grid className="h-8 w-8" />
+                  </div>
+                  <h3 className="text-xl font-bold mb-2">Discover More</h3>
+                  <p className="text-muted-foreground text-sm mb-6 max-w-[200px]">Find more properties that match your lifestyle.</p>
+                  <Button asChild>
+                    <Link href="/">Browse Listings</Link>
+                  </Button>
+                </Card>
+              </motion.div>
+            </AnimatePresence>
+          </motion.div>
         ) : (
           <Card className="flex flex-col items-center justify-center min-h-[400px] border-2 border-dashed border-primary/30 bg-primary/5 text-center p-6">
             <h3 className="text-2xl font-bold mb-2">No favorites yet</h3>
