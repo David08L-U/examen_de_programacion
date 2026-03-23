@@ -1,12 +1,12 @@
 # Track property_management_20260322 Implementation Plan
 
-## Phase 1: Foundation (Admin Layout & Routing)
+## Phase 1: Foundation (Admin Layout & Routing) [checkpoint: 0b41fcd]
 - [x] Task: Set up admin routing and layout structure 46d2544
     - [ ] Create `app/admin/layout.tsx` for admin-specific navigation (Admin Navbar).
     - [ ] Define basic breadcrumb navigation for admin paths.
 - [x] Task: Install required shadcn/ui admin components fac598e
     - [ ] Install components: `table`, `card`, `badge`, `button`, `avatar`, `navigation-menu`, `dialog`, `separator`, `input`, `label`.
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation' (Protocol in workflow.md)
 
 ## Phase 2: Property List & Dashboard (Visual Alignment)
 - [ ] Task: Implement `StatsOverview` Cards
