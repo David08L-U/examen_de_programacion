@@ -23,7 +23,7 @@
 - [x] Task: Implement `PropertyForm` component c4fef64
     - [ ] Write tests for property creation/edit form with validation rules.
     - [ ] Implement `PropertyForm` with support for metadata and image management.
-- [ ] Task: Add Modal Integration for Add/Edit Actions
+- [~] Task: Add Modal Integration for Add/Edit Actions
     - [ ] Integrate the form into a `Dialog` (modal) for seamless editing experience.
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Property Editing' (Protocol in workflow.md)
 
