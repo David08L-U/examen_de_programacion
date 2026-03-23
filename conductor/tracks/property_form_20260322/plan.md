@@ -17,10 +17,10 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Form Structure' (226a502)
 
 ## Phase 3: Visual Components (Photos & Layout)
-- [~] Task: Write failing tests for Photos section and Drag-and-Drop UI.
-- [ ] Task: Implement "Drag and Drop" mock UI for image management.
-- [ ] Task: Add Pricing and Amenities form sections.
-- [ ] Task: Apply "Minimalist Luxury" styling (white space, typography, brand colors).
+- [x] Task: Write failing tests for Photos section and Drag-and-Drop UI. (da2c3b0)
+- [x] Task: Implement "Drag and Drop" mock UI for image management. (da2c3b0)
+- [x] Task: Add Pricing and Amenities form sections. (da2c3b0)
+- [x] Task: Apply "Minimalist Luxury" styling (white space, typography, brand colors). (da2c3b0)
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Visual Components' (Protocol in workflow.md)
 
 ## Phase 4: Integration & Mobile Polish
