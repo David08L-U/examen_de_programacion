@@ -2,7 +2,7 @@
 
 ## Phase 1: Setup & Foundation
 - [x] Task: Install missing `shadcn/ui` components: `dropdown-menu`, `tabs`, `pagination`. 1dc6139
-- [ ] Task: Define mock user data structure and constants (including roles, status, and performance metrics).
+- [x] Task: Define mock user data structure and constants (including roles, status, and performance metrics). 106fe58
 - [ ] Task: Create a base `UserRow` component structure (failing tests first).
 
 ## Phase 2: User Row Implementation
