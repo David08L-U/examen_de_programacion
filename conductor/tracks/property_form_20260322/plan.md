@@ -1,6 +1,6 @@
 # Track property_form_20260322 Implementation Plan
 
-## Phase 1: Foundation (Routing & Navigation)
+## Phase 1: Foundation (Routing & Navigation) [checkpoint: 3c8119e]
 - [x] Task: Install identified shadcn/ui components (4833d3c)
     - [ ] Run `npx shadcn@latest add card input textarea select button label checkbox avatar breadcrumb separator form`.
 - [x] Task: Set up property form routing and standalone page structure (bc886bf)
