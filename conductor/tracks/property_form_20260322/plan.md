@@ -1,16 +1,19 @@
 # Track property_form_20260322 Implementation Plan
 
 ## Phase 1: Foundation (Routing & Navigation)
+- [~] Task: Install identified shadcn/ui components
+    - [ ] Run `npx shadcn@latest add card input textarea select button label checkbox avatar breadcrumb separator form`.
 - [ ] Task: Set up property form routing and standalone page structure
     - [ ] Create `app/admin/properties/add/page.tsx` and `[id]/edit/page.tsx`.
-    - [ ] Implement layout with the multi-step navigation sidebar/tabs.
+    - [ ] Implement layout with the breadcrumb navigation and Header.
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation' (Protocol in workflow.md)
 
-## Phase 2: Form Structure (General Information)
-- [ ] Task: Write failing tests for General Information fields (Title, Description, etc.)
-- [ ] Task: Implement General Information form using `React Hook Form` and `Zod`.
-- [ ] Task: Integrate `shadcn/ui` components (`input`, `select`, `textarea`, `label`).
-- [ ] Task: Verify form state and validation triggers for required fields.
+## Phase 2: Form Structure (Basic & Details)
+- [ ] Task: Write failing tests for Basic Information and Details sections.
+- [ ] Task: Implement "Basic Information" card (Title, Price, Status, Type).
+- [ ] Task: Implement "Location" card (Address input and Preview placeholder).
+- [ ] Task: Implement "Details" card (Area, Year Built, Bedrooms, Bathrooms, Parking, Amenities).
+- [ ] Task: Setup `React Hook Form` with `Zod` schema for all fields.
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Form Structure' (Protocol in workflow.md)
 
 ## Phase 3: Visual Components (Photos & Layout)
