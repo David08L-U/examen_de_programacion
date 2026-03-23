@@ -3,22 +3,39 @@
 ## Overview
 Implement a high-end, responsive user directory for the Luxu Real Estate admin dashboard. This feature will provide system administrators with a visual overview of all platform users, their roles, status, and key performance metrics, following the project's minimalist luxury aesthetic.
 
+## UI Components (Shadcn UI)
+The following `shadcn/ui` components will be used to ensure consistency and a high-end feel:
+- **Card**: For the individual user rows/cards, providing a clean container for user information.
+- **Avatar**: For displaying user profile pictures with status indicators.
+- **Badge**: For user roles (e.g., "Senior Broker", "Administrator") and unique IDs.
+- **Tabs**: For filtering the directory by user roles (All Users, Agents, Brokers, Admins).
+- **Button**: For the "Add User" and "Change Role" actions.
+- **Input**: For the user search bar.
+- **DropdownMenu**: For the "Change Role" action, including icons for each role and the "Suspend User" action.
+- **Pagination**: For navigating through the user list.
+- **Table**: Potentially used for the header row ("USER DETAILS", "ROLE & STATUS", "PERFORMANCE", "ACTIONS") to maintain alignment.
+
 ## Functional Requirements
 1. **User Directory Layout:**
-   - Implement a responsive grid of user cards.
-   - The layout must adapt seamlessly from mobile (single column) to desktop (multi-column/grid).
+   - Implement a responsive list of user cards/rows.
+   - Include a header row for alignment: User Details, Role & Status, Performance, and Actions.
+   - The layout must adapt from mobile (stacked cards) to desktop (aligned rows).
 2. **User Card Details:**
-   - Display core identity: Full Name, Profile Avatar, and Email.
-   - Show professional identifiers: User Role (e.g., Senior Broker, Agent) and unique User ID (e.g., #USR-2941).
-   - Indicate availability: Status indicators (Active, Away, Inactive).
-   - Performance Metrics: Display 'Properties' count and 'Sales (YTD)' value.
+   - **User Details**: Display Avatar (with status dot), Full Name, Email, and ID Badge.
+   - **Role & Status**: Display Role Badge and Status (text + icon).
+   - **Performance**: Show 'Properties' count and 'Sales (YTD)' value.
+   - **Actions**: "Change Role" button that triggers a dropdown menu.
 3. **Role Management:**
-   - Implement a "Change Role" dropdown on each card.
-   - Allow admins to select a new role from a predefined list (Administrator, Broker, Agent, Viewer).
-   - Include a "Suspend User" action within the role management interface.
+   - Implement a "Change Role" dropdown with icons for each option:
+     - Administrator (Shield icon)
+     - Broker (Briefcase icon)
+     - Agent (User icon)
+     - Viewer (Eye icon)
+     - Suspend User (Ban icon, styled with destructive intent).
 4. **Filtering and Navigation:**
-   - **Role Tabs:** Implement top-level tabs to filter the directory by user role (All Users, Agents, Brokers, Admins).
-   - **Pagination:** Implement functional pagination at the bottom of the directory to manage large lists of users.
+   - **Role Tabs**: Top-level tabs for filtering (All Users, Agents, Brokers, Admins).
+   - **Search Bar**: Input field with a search icon for finding users by name or email.
+   - **Pagination**: Functional pagination at the bottom showing current page and total page count.
 
 ## Non-Functional Requirements
 - **Design Aesthetic:** Adhere strictly to the "Minimalist Luxury" principles (generous white space, elegant typography).
@@ -26,7 +43,8 @@ Implement a high-end, responsive user directory for the Luxu Real Estate admin d
   - Primary (Mosque): `#006655`
   - Background (Clear Day): `#EEF6F6`
   - Text (Nordic): `#19322F`
-- **Component Reusability:** Build using the existing Tech Stack (React, Tailwind CSS v4, Next.js). Utilize `shadcn/ui` components where applicable.
+  - Secondary/Status: Nordic for Role Badges, Mosque for Administrator Role.
+- **Component Reusability:** Build using the existing Tech Stack (React, Tailwind CSS v4, Next.js). Utilize `shadcn/ui` components.
 
 ## Acceptance Criteria
 - [ ] The user directory renders a grid of cards as per the design in `code.html`.

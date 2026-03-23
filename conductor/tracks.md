@@ -14,5 +14,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [ ] **Track: Implement Admin User Directory Cards**
+- [~] **Track: Implement Admin User Directory Cards**
 *Link: [./tracks/admin_user_directory_cards_20260322/](./tracks/admin_user_directory_cards_20260322/)*
