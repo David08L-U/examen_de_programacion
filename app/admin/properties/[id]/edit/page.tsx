@@ -12,6 +12,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import PropertyForm from "@/components/admin/PropertyForm";
 import { mockProperties } from "@/lib/mock-data";
+import { Property } from "@/types/property";
 
 export default function EditPropertyPage() {
   const params = useParams();
@@ -21,7 +22,7 @@ export default function EditPropertyPage() {
   // Find property from mock data
   const property = mockProperties.find((p) => p.id === id);
 
-  const handleSubmit = (data: any) => {
+  const handleSubmit = (data: Partial<Property>) => {
     console.log("Updating property:", id, data);
     router.push("/admin");
   };

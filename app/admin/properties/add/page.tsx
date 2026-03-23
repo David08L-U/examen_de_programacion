@@ -11,11 +11,12 @@ import {
 import Link from "next/link";
 import PropertyForm from "@/components/admin/PropertyForm";
 import { useRouter } from "next/navigation";
+import { Property } from "@/types/property";
 
 export default function AddPropertyPage() {
   const router = useRouter();
 
-  const handleSubmit = (data: any) => {
+  const handleSubmit = (data: Partial<Property>) => {
     console.log("Submitting property:", data);
     // In a real app, we would call an API here
     router.push("/admin");

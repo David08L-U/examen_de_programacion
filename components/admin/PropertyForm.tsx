@@ -76,8 +76,8 @@ export default function PropertyForm({
       price: initialData?.price || 0,
       location: initialData?.location || "",
       address: initialData?.address || "",
-      type: (initialData?.type as any) || "House",
-      status: (initialData?.status as any) || "FOR SALE",
+      type: (initialData?.type as PropertyType) || "House",
+      status: (initialData?.status as ListingStatus) || "FOR SALE",
       bedrooms: initialData?.bedrooms || 0,
       bathrooms: initialData?.bathrooms || 0,
       area: initialData?.area || 0,
@@ -126,7 +126,7 @@ export default function PropertyForm({
             <FieldLabel htmlFor="type">Property Type</FieldLabel>
             <Select
               defaultValue={form.getValues("type")}
-              onValueChange={(val) => setValue("type", val as any)}
+              onValueChange={(val) => setValue("type", val as PropertyType)}
             >
               <SelectTrigger id="type" className="border-gray-200">
                 <SelectValue placeholder="Select type" />
@@ -167,7 +167,7 @@ export default function PropertyForm({
             <FieldLabel htmlFor="status">Listing Status</FieldLabel>
             <Select
               defaultValue={form.getValues("status")}
-              onValueChange={(val) => setValue("status", val as any)}
+              onValueChange={(val) => setValue("status", val as ListingStatus)}
             >
               <SelectTrigger id="status" className="border-gray-200">
                 <SelectValue placeholder="Select status" />
