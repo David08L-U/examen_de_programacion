@@ -103,6 +103,6 @@ export const mockProperties: Property[] = [
   }
 ];
 
-export const getFavorites = (): Property[] => {
+export function getFavorites(): Property[] {
   return [...mockProperties]; // For now, all mock properties are favorites
-};
+}
