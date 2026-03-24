@@ -19,7 +19,7 @@ Implement a dedicated property details page as a dynamic route (`/properties/[id
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Setup & Routing' (Protocol in workflow.md) 45cf41d
 
 ### Phase 2: Data Fetching & State
-- [ ] Task: Write tests for the data retrieval logic (fetching by ID from `mock-data.ts`).
+- [x] Task: Write tests for the data retrieval logic (fetching by ID from `mock-data.ts`). 7bf8833
 - [ ] Task: Implement the data fetching logic and handle "not found" states.
 - [ ] Task: Write tests to ensure the page displays a "not found" state for invalid IDs.
 - [ ] Task: Implement the error/404 handling UI to pass tests.
