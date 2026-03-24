@@ -34,7 +34,7 @@ export function Navbar() {
           </Link>
           <Link 
             href="/favorites" 
-            className={`text-sm font-medium transition-colors hover:text-primary ${pathname === '/favorites' ? 'text-primary border-b-2 border-primary py-5' : 'text-muted-foreground py-5'}`}
+            className={`text-sm font-medium transition-colors hover:text-primary ${pathname === '/favorites' ? 'text-primary border-b-2 border-primary' : 'text-muted-foreground'}`}
           >
             Saved Homes
           </Link>

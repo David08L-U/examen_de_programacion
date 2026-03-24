@@ -2,12 +2,13 @@ import { renderHook, act } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import { useFavorites } from './use-favorites';
 import * as mockData from '@/lib/mock-data';
+import { Property } from '@/types/property';
 
 // Mock the getFavorites function
 vi.spyOn(mockData, 'getFavorites').mockReturnValue([
-  { id: '1', title: 'Prop 1', price: 100 } as any,
-  { id: '2', title: 'Prop 2', price: 300 } as any,
-  { id: '3', title: 'Prop 3', price: 200 } as any,
+  { id: '1', title: 'Prop 1', price: 100 } as unknown as Property,
+  { id: '2', title: 'Prop 2', price: 300 } as unknown as Property,
+  { id: '3', title: 'Prop 3', price: 200 } as unknown as Property,
 ]);
 
 describe('useFavorites', () => {

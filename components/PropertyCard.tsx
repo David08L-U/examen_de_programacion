@@ -19,7 +19,7 @@ export function PropertyCard({
   property, 
   isFavorite = false, 
   onFavoriteToggle, 
-  actionText = "View Details", 
+  actionText = 'View Details', 
   onActionClick 
 }: PropertyCardProps) {
   return (
