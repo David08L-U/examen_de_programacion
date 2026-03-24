@@ -1,24 +1,18 @@
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import PropertyDetailsPage from './page';
+import { mockProperties } from '@/lib/mock-data';
 
 describe('PropertyDetailsPage', () => {
-  it('renders a placeholder for the property details page with ID 1', async () => {
-    // We mock the params for a dynamic route
-    const params = Promise.resolve({ id: '1' });
+  it('renders property details for a valid ID from mock data', async () => {
+    const property = mockProperties[0];
+    const params = Promise.resolve({ id: property.id });
     const Page = await PropertyDetailsPage({ params });
     render(Page);
     
-    expect(screen.getByText(/Property Details - 1/i)).toBeInTheDocument();
-  });
-
-  it('renders a placeholder for the property details page with ID 99', async () => {
-    // We mock the params for a dynamic route
-    const params = Promise.resolve({ id: '99' });
-    const Page = await PropertyDetailsPage({ params });
-    render(Page);
-    
-    expect(screen.getByText(/Property Details - 99/i)).toBeInTheDocument();
+    expect(screen.getByText(property.title)).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(property.location, 'i'))).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(property.price.toLocaleString(), 'i'))).toBeInTheDocument();
   });
 
   it('renders the Navbar and Footer', async () => {
