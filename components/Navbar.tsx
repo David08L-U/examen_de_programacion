@@ -54,8 +54,8 @@ export function Navbar() {
           <Button variant="ghost" size="icon">
             <Search className="h-5 w-5" />
           </Button>
-          <Button variant="ghost" size="icon" asChild>
-            <Link href="/favorites">
+          <Button variant="ghost" size="icon" className="p-0">
+            <Link href="/favorites" className="flex items-center justify-center w-full h-full">
               <Heart className={`h-5 w-5 ${pathname === '/favorites' ? 'fill-primary text-primary' : ''}`} />
             </Link>
           </Button>

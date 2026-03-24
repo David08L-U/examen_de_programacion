@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Navbar } from '@/components/Navbar';
+import { cn } from '@/lib/utils';
 
 export default function NotFound() {
   return (
@@ -11,9 +12,12 @@ export default function NotFound() {
         <Card className="flex flex-col items-center justify-center min-h-[400px] max-w-md w-full border-2 border-dashed border-primary/30 bg-primary/5 text-center p-6">
           <h3 className="text-2xl font-bold mb-2">Property Not Found</h3>
           <p className="text-muted-foreground mb-6">Start exploring to find your dream property.</p>
-          <Button asChild size="lg">
-            <Link href="/">Browse Listings</Link>
-          </Button>
+          <Link 
+            href="/" 
+            className={cn(buttonVariants({ variant: 'default', size: 'lg' }), "px-8")}
+          >
+            Browse Listings
+          </Link>
         </Card>
       </main>
       

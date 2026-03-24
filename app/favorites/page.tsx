@@ -3,13 +3,14 @@
 import { useFavorites, SortOption } from '@/hooks/use-favorites';
 import { PropertyCard } from '@/components/PropertyCard';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import Link from 'next/link';
 import { Grid, List } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card } from '@/components/ui/card';
 import { motion, AnimatePresence } from 'framer-motion';
+import { cn } from '@/lib/utils';
 
 export default function FavoritesPage() {
   const { favorites, removeFavorite, sortFavorites } = useFavorites();
@@ -97,9 +98,12 @@ export default function FavoritesPage() {
                   </div>
                   <h3 className="text-xl font-bold mb-2">Discover More</h3>
                   <p className="text-muted-foreground text-sm mb-6 max-w-[200px]">Find more properties that match your lifestyle.</p>
-                  <Button asChild>
-                    <Link href="/">Browse Listings</Link>
-                  </Button>
+                  <Link 
+                    href="/" 
+                    className={cn(buttonVariants({ variant: 'default' }), "mt-auto")}
+                  >
+                    Browse Listings
+                  </Link>
                 </Card>
               </motion.div>
             </AnimatePresence>
@@ -108,9 +112,12 @@ export default function FavoritesPage() {
           <Card className="flex flex-col items-center justify-center min-h-[400px] border-2 border-dashed border-primary/30 bg-primary/5 text-center p-6">
             <h3 className="text-2xl font-bold mb-2">No favorites yet</h3>
             <p className="text-muted-foreground mb-6">Start exploring to find your dream property.</p>
-            <Button asChild size="lg">
-              <Link href="/">Browse Listings</Link>
-            </Button>
+            <Link 
+              href="/" 
+              className={cn(buttonVariants({ variant: 'default', size: 'lg' }))}
+            >
+              Browse Listings
+            </Link>
           </Card>
         )}
       </main>

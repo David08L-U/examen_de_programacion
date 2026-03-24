@@ -5,8 +5,9 @@ import Link from 'next/link';
 import { Bed, Bath, Square, MapPin, Heart } from 'lucide-react';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Property } from '@/types/property';
+import { cn } from '@/lib/utils';
 
 interface PropertyCardProps {
   property: Property;
@@ -91,18 +92,22 @@ export function PropertyCard({
             </span>
           </div>
         </div>
-        <Button 
-          asChild={actionText === 'View Details' && !onActionClick}
-          className="w-full font-semibold rounded-lg" 
-          variant={actionText === 'Book Visit' ? 'outline' : 'default'}
-          onClick={() => !onActionClick ? null : onActionClick(property.id)}
-        >
-          {actionText === 'View Details' && !onActionClick ? (
-            <Link href={`/properties/${property.id}`}>
-              {actionText}
-            </Link>
-          ) : actionText}
-        </Button>
+        {actionText === 'View Details' && !onActionClick ? (
+          <Link 
+            href={`/properties/${property.id}`}
+            className={cn(buttonVariants({ variant: 'default' }), "w-full font-semibold rounded-lg flex items-center justify-center")}
+          >
+            {actionText}
+          </Link>
+        ) : (
+          <Button 
+            className="w-full font-semibold rounded-lg" 
+            variant={actionText === 'Book Visit' ? 'outline' : 'default'}
+            onClick={() => onActionClick?.(property.id)}
+          >
+            {actionText}
+          </Button>
+        )}
       </CardFooter>
     </Card>
   );
