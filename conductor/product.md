@@ -9,9 +9,10 @@ Luxu Real Estate is a luxury property discovery and management platform designed
 
 ## Core Features (MVP)
 1. [x] **Exclusive Property Discovery:** A high-end search and filter experience tailored for luxury listings, prioritizing high-quality imagery and detailed property data.
-2. **Visit Scheduling:** A streamlined tool for prospective buyers to request and schedule property tours directly with agents.
-3. [x] **Property Management:** Dedicated tools for managing listings, ensuring all data is accurate and up-to-date.
-4. [x] **User & User Directory:** Comprehensive management of user profiles and directory for administrative oversight.
+2. [x] **Favorites & Saved Homes:** A dedicated space for buyers to save and manage their preferred properties.
+3. **Visit Scheduling:** A streamlined tool for prospective buyers to request and schedule property tours directly with agents.
+4. [x] **Property Management:** Dedicated tools for managing listings, ensuring all data is accurate and up-to-date.
+5. [x] **User & User Directory:** Comprehensive management of user profiles and directory for administrative oversight.
 
 ## Design Principles: Minimalist Luxury
 - **Elegant Typography:** Focus on readability and high-end feel.

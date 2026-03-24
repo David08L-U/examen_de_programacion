@@ -8,6 +8,7 @@
 
 ## UI Library
 - **React (v19.2.4):** High-performance UI rendering with support for the latest concurrent features and hooks.
+- **Framer Motion:** Used for fluid, high-end animations (e.g., layout recalculations and element entry/exit animations).
 
 ## Styling & Layout
 - **Tailwind CSS (v4+):** Utility-first CSS framework for rapid UI淹 development, following a minimalist and high-contrast design language.
