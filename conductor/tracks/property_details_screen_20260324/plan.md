@@ -14,7 +14,7 @@ Implement a dedicated property details page as a dynamic route (`/properties/[id
 ### Phase 1: Setup & Routing
 - [x] Task: Create the dynamic route directory `app/properties/[id]/` and a placeholder `page.tsx`. 318dddd
 - [x] Task: Update `PropertyCard.tsx` (or its wrapper) to link to the new dynamic route. 6088726
-- [ ] Task: Write tests to verify the route is accessible and receives the correct `id` parameter.
+- [x] Task: Write tests to verify the route is accessible and receives the correct `id` parameter. 8a3fc5f
 - [ ] Task: Implement basic layout (Navbar, Footer) on the new page to pass tests.
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Setup & Routing' (Protocol in workflow.md)
 
