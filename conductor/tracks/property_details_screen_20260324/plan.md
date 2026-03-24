@@ -12,7 +12,7 @@ Implement a dedicated property details page as a dynamic route (`/properties/[id
 ## Implementation Steps
 
 ### Phase 1: Setup & Routing
-- [ ] Task: Create the dynamic route directory `app/properties/[id]/` and a placeholder `page.tsx`.
+- [x] Task: Create the dynamic route directory `app/properties/[id]/` and a placeholder `page.tsx`. 318dddd
 - [ ] Task: Update `PropertyCard.tsx` (or its wrapper) to link to the new dynamic route.
 - [ ] Task: Write tests to verify the route is accessible and receives the correct `id` parameter.
 - [ ] Task: Implement basic layout (Navbar, Footer) on the new page to pass tests.
@@ -26,6 +26,7 @@ Implement a dedicated property details page as a dynamic route (`/properties/[id
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Data Fetching & State' (Protocol in workflow.md)
 
 ### Phase 3: UI Implementation (Core Details)
+- [ ] Task: Ensure required shadcn/ui components are installed (`card`, `button`, `badge`, `avatar`, `separator`, `aspect-ratio`, `skeleton`).
 - [ ] Task: Write tests for the Image Gallery component (initial render).
 - [ ] Task: Implement the Image Gallery (Main image + horizontal scroll list).
 - [ ] Task: Write tests for the Header and Features Grid (price, title, beds, baths, area).
