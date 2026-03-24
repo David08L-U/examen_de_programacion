@@ -41,3 +41,6 @@ Implement the "Favorites" feature as a standalone page using mock data, followin
 - **Unit Tests:** `useFavorites` hook, `PropertyCard` interactions.
 - **Integration Tests:** Navigate to `/favorites`, verify list loading, sorting, and removal.
 - **Manual Verification:** (Follow the protocol defined in `workflow.md` for each phase).
+
+## Phase: Review Fixes
+- [x] Task: Apply review suggestions 03bccdc
