@@ -13,3 +13,7 @@ This file tracks all major tracks for the project. Each track has its own detail
   *Link: [./tracks/property_management_20260322/](./tracks/property_management_20260322/)*
 
 ---
+
+- [ ] **Track: Implement Property Details Screen**
+  *Link: [./tracks/property_details_screen_20260324/](./tracks/property_details_screen_20260324/)*
+
