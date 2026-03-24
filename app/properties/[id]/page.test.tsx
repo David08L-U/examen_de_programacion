@@ -1,7 +1,19 @@
 import { render, screen } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import PropertyDetailsPage from './page';
 import { mockProperties } from '@/lib/mock-data';
+
+// Mock next/navigation
+vi.mock('next/navigation', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('next/navigation')>();
+  return {
+    ...actual,
+    notFound: vi.fn(),
+    usePathname: vi.fn(() => '/'),
+  };
+});
+
+import { notFound } from 'next/navigation';
 
 describe('PropertyDetailsPage', () => {
   it('renders property details for a valid ID from mock data', async () => {
@@ -13,6 +25,13 @@ describe('PropertyDetailsPage', () => {
     expect(screen.getByText(property.title)).toBeInTheDocument();
     expect(screen.getByText(new RegExp(property.location, 'i'))).toBeInTheDocument();
     expect(screen.getByText(new RegExp(property.price.toLocaleString(), 'i'))).toBeInTheDocument();
+  });
+
+  it('calls notFound() for an invalid ID', async () => {
+    const params = Promise.resolve({ id: 'non-existent-id' });
+    await PropertyDetailsPage({ params });
+    
+    expect(notFound).toHaveBeenCalled();
   });
 
   it('renders the Navbar and Footer', async () => {

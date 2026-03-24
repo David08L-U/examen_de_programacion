@@ -9,6 +9,7 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
 
   if (!property) {
     notFound();
+    return null; // Ensure we return something to avoid crash in tests where notFound is mocked
   }
   
   return (
