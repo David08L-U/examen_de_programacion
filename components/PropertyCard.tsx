@@ -94,7 +94,7 @@ export function PropertyCard({
         </div>
         {actionText === 'View Details' && !onActionClick ? (
           <Link 
-            href={`/properties/${property.id}`}
+            href={`/${property.id}`}
             className={cn(buttonVariants({ variant: 'default' }), "w-full font-semibold rounded-lg flex items-center justify-center")}
           >
             {actionText}
