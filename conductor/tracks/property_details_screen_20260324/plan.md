@@ -20,7 +20,7 @@ Implement a dedicated property details page as a dynamic route (`/properties/[id
 
 ### Phase 2: Data Fetching & State
 - [x] Task: Write tests for the data retrieval logic (fetching by ID from `mock-data.ts`). 7bf8833
-- [ ] Task: Implement the data fetching logic and handle "not found" states.
+- [x] Task: Implement the data fetching logic and handle "not found" states. 7bf8833
 - [ ] Task: Write tests to ensure the page displays a "not found" state for invalid IDs.
 - [ ] Task: Implement the error/404 handling UI to pass tests.
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Data Fetching & State' (Protocol in workflow.md)
