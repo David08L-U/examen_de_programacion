@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { Bed, Bath, Square, MapPin, Heart } from 'lucide-react';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -91,11 +92,16 @@ export function PropertyCard({
           </div>
         </div>
         <Button 
+          asChild={actionText === 'View Details' && !onActionClick}
           className="w-full font-semibold rounded-lg" 
           variant={actionText === 'Book Visit' ? 'outline' : 'default'}
-          onClick={() => onActionClick?.(property.id)}
+          onClick={() => !onActionClick ? null : onActionClick(property.id)}
         >
-          {actionText}
+          {actionText === 'View Details' && !onActionClick ? (
+            <Link href={`/properties/${property.id}`}>
+              {actionText}
+            </Link>
+          ) : actionText}
         </Button>
       </CardFooter>
     </Card>

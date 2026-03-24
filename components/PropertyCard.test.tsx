@@ -43,4 +43,10 @@ describe('PropertyCard', () => {
     render(<PropertyCard property={featuredProperty} />);
     expect(screen.getByText(/Featured/i)).toBeInTheDocument();
   });
+
+  it('navigates to the property details page when clicking the action button', () => {
+    render(<PropertyCard property={property} />);
+    const detailsLink = screen.getByRole('link', { name: /View Details/i });
+    expect(detailsLink).toHaveAttribute('href', `/properties/${property.id}`);
+  });
 });
