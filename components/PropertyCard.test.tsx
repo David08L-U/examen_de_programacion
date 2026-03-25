@@ -47,6 +47,6 @@ describe('PropertyCard', () => {
   it('navigates to the property details page when clicking the action button', () => {
     render(<PropertyCard property={property} />);
     const detailsLink = screen.getByRole('link', { name: /View Details/i });
-    expect(detailsLink).toHaveAttribute('href', `/properties/${property.id}`);
+    expect(detailsLink).toHaveAttribute('href', `/${property.id}`);
   });
 });
