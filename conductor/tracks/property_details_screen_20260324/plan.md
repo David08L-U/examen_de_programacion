@@ -27,8 +27,8 @@ Implement a dedicated property details page as a dynamic route (`/[id]`) using e
 
 ### Phase 3: UI Implementation (Core Details)
 - [x] Task: Ensure required shadcn/ui components are installed (`card`, `button`, `badge`, `avatar`, `separator`, `aspect-ratio`, `skeleton`). 4dc3a1b
-- [ ] Task: Write tests for the Image Gallery component (initial render).
-- [ ] Task: Implement the Image Gallery (Main image + horizontal scroll list).
+- [x] Task: Write tests for the Image Gallery component (initial render). 24cb1f6
+- [x] Task: Implement the Image Gallery (Main image + horizontal scroll list). 24cb1f6
 - [ ] Task: Write tests for the Header and Features Grid (price, title, beds, baths, area).
 - [ ] Task: Implement Header and Features Grid using project styling.
 - [ ] Task: Write tests for the "About this home" section.
