@@ -42,4 +42,34 @@ describe('PropertyDetailsPage', () => {
     expect(screen.getByRole('navigation')).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
   });
+
+  it('triggers an alert when clicking "Schedule Visit"', async () => {
+    const property = mockProperties[0];
+    const params = Promise.resolve({ id: property.id });
+    const alertMock = vi.spyOn(window, 'alert').mockImplementation(() => {});
+    
+    const Page = await PropertyDetailsPage({ params });
+    render(Page);
+    
+    const scheduleButton = screen.getByRole('button', { name: /Schedule Visit/i });
+    scheduleButton.click();
+    
+    expect(alertMock).toHaveBeenCalledWith('Booking feature coming soon');
+    alertMock.mockRestore();
+  });
+
+  it('triggers an alert when clicking "Contact Agent"', async () => {
+    const property = mockProperties[0];
+    const params = Promise.resolve({ id: property.id });
+    const alertMock = vi.spyOn(window, 'alert').mockImplementation(() => {});
+    
+    const Page = await PropertyDetailsPage({ params });
+    render(Page);
+    
+    const contactButton = screen.getByRole('button', { name: /Contact Agent/i });
+    contactButton.click();
+    
+    expect(alertMock).toHaveBeenCalledWith('Contact feature coming soon');
+    alertMock.mockRestore();
+  });
 });

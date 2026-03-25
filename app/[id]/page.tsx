@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation';
 import { PropertyGallery } from '@/components/PropertyGallery';
 import { PropertyHeader } from '@/components/PropertyHeader';
 import { PropertyDescription } from '@/components/PropertyDescription';
+import { PropertyActions } from '@/components/PropertyActions';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export default async function PropertyDetailsPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -28,32 +30,32 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
             <PropertyDescription description={property.description} />
           </div>
 
-          {/* Right Column - Sidebar (4 cols) - Placeholder for now */}
+          {/* Right Column - Sidebar (4 cols) */}
           <div className="lg:col-span-4 space-y-8">
             <div className="sticky top-28 space-y-6">
-              {/* Agent Card Placeholder */}
+              {/* Agent Card */}
               <div className="bg-background rounded-2xl p-6 shadow-sm space-y-6 border border-border">
                 <div className="flex items-center gap-4">
-                  <div className="w-16 h-16 rounded-full bg-muted animate-pulse" />
+                  <Avatar className="h-16 w-16 border-2 border-primary/10">
+                    <AvatarImage src="https://i.pravatar.cc/150?u=sarah" alt="Sarah Jenkins" />
+                    <AvatarFallback>SJ</AvatarFallback>
+                  </Avatar>
                   <div>
                     <h3 className="font-bold text-lg">Sarah Jenkins</h3>
                     <p className="text-muted-foreground text-sm">Top Rated Agent</p>
                   </div>
                 </div>
-                <div className="space-y-3">
-                  <button className="w-full bg-primary text-primary-foreground font-bold py-4 rounded-xl hover:bg-primary/90 transition-colors">
-                    Schedule Visit
-                  </button>
-                  <button className="w-full bg-background border border-border font-bold py-4 rounded-xl hover:bg-muted transition-colors">
-                    Contact Agent
-                  </button>
-                </div>
+                
+                <PropertyActions />
               </div>
 
               {/* Map Placeholder */}
-              <div className="bg-muted rounded-2xl aspect-square flex items-center justify-center relative overflow-hidden border border-border">
-                <span className="text-muted-foreground font-medium">Map View Coming Soon</span>
-                <div className="absolute bottom-4 right-4 bg-background/80 backdrop-blur px-3 py-1 rounded-lg text-xs font-bold">
+              <div className="bg-muted rounded-2xl aspect-square flex items-center justify-center relative overflow-hidden border border-border group cursor-pointer">
+                <div className="absolute inset-0 bg-[url('https://api.mapbox.com/styles/v1/mapbox/light-v10/static/-122.143,37.441,12,0/400x400?access_token=mock')] bg-cover bg-center grayscale group-hover:grayscale-0 transition-all duration-500" />
+                <div className="relative z-10 bg-background/90 backdrop-blur-sm px-6 py-3 rounded-xl border border-border shadow-sm">
+                  <span className="text-foreground font-bold">Map View Coming Soon</span>
+                </div>
+                <div className="absolute bottom-4 right-4 bg-primary text-primary-foreground px-3 py-1 rounded-lg text-xs font-bold shadow-md">
                   View on Map
                 </div>
               </div>
