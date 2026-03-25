@@ -1,0 +1,63 @@
+'use client';
+
+import Image from 'next/image';
+import { AspectRatio } from '@/components/ui/aspect-ratio';
+import { cn } from '@/lib/utils';
+import { useState } from 'react';
+
+interface PropertyGalleryProps {
+  images: string[];
+  title: string;
+}
+
+export function PropertyGallery({ images, title }: PropertyGalleryProps) {
+  const [activeImage, setActiveImage] = useState(0);
+
+  if (!images || images.length === 0) {
+    return (
+      <div className="w-full bg-muted animate-pulse rounded-2xl aspect-[16/10]" />
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      {/* Main Image */}
+      <div className="overflow-hidden rounded-2xl shadow-md">
+        <AspectRatio ratio={16 / 10}>
+          <Image
+            src={images[activeImage]}
+            alt={`${title} - Main`}
+            fill
+            className="object-cover"
+            priority
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 70vw"
+          />
+        </AspectRatio>
+      </div>
+
+      {/* Thumbnails */}
+      {images.length > 1 && (
+        <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
+          {images.map((image, index) => (
+            <button
+              key={index}
+              onClick={() => setActiveImage(index)}
+              className={cn(
+                "relative flex-shrink-0 w-24 sm:w-32 aspect-[4/3] rounded-xl overflow-hidden border-2 transition-all",
+                activeImage === index ? "border-primary ring-2 ring-primary/20" : "border-transparent hover:border-muted-foreground/30"
+              )}
+            >
+              <Image
+                src={image}
+                alt={`${title} - Thumbnail ${index + 1}`}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100px, 150px"
+              />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
