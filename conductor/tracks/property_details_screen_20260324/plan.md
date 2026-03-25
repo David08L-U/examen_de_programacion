@@ -26,7 +26,7 @@ Implement a dedicated property details page as a dynamic route (`/[id]`) using e
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Data Fetching & State' (Protocol in workflow.md) 4808504
 
 ### Phase 3: UI Implementation (Core Details)
-- [ ] Task: Ensure required shadcn/ui components are installed (`card`, `button`, `badge`, `avatar`, `separator`, `aspect-ratio`, `skeleton`).
+- [x] Task: Ensure required shadcn/ui components are installed (`card`, `button`, `badge`, `avatar`, `separator`, `aspect-ratio`, `skeleton`). 4dc3a1b
 - [ ] Task: Write tests for the Image Gallery component (initial render).
 - [ ] Task: Implement the Image Gallery (Main image + horizontal scroll list).
 - [ ] Task: Write tests for the Header and Features Grid (price, title, beds, baths, area).
