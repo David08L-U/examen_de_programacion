@@ -25,7 +25,7 @@ Implement a dedicated property details page as a dynamic route (`/[id]`) using e
 - [x] Task: Implement the error/404 handling UI to pass tests. 67fb842
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Data Fetching & State' (Protocol in workflow.md) 4808504
 
-### Phase 3: UI Implementation (Core Details) [checkpoint: 06141f0]
+### Phase 3: UI Implementation (Core Details) [checkpoint: a0fab0f]
 - [x] Task: Ensure required shadcn/ui components are installed (`card`, `button`, `badge`, `avatar`, `separator`, `aspect-ratio`, `skeleton`). 4dc3a1b
 - [x] Task: Write tests for the Image Gallery component (initial render). 24cb1f6
 - [x] Task: Implement the Image Gallery (Main image + horizontal scroll list). 24cb1f6
@@ -33,7 +33,7 @@ Implement a dedicated property details page as a dynamic route (`/[id]`) using e
 - [x] Task: Implement Header and Features Grid using project styling. 4113059
 - [x] Task: Write tests for the "About this home" section. 06141f0
 - [x] Task: Implement the Description/About section. 06141f0
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: UI Implementation (Core Details)' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 3: UI Implementation (Core Details)' (Protocol in workflow.md) a0fab0f
 
 ### Phase 4: Interactivity & Final Polish
 - [ ] Task: Write tests for the action buttons ("Schedule Visit", "Contact Agent") click handlers.
