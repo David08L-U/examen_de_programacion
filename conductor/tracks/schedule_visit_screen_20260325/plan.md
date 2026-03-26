@@ -34,11 +34,11 @@ Implement the "Schedule a Viewing" screen as a standalone dynamic route, integra
 - [x] Task: Implement `TimeSlotPicker` with static mock slots using shadcn `Button` grid. 6779a60
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Form Implementation' (Protocol in workflow.md) edf2b3e
 
-### Phase 4: Validation & Submission
+### Phase 4: Validation & Submission [checkpoint: 5ce454a]
 - [x] Task: Implement the "Message for the agent" field using shadcn `Textarea` and `Label`. bd08c0f
 - [x] Task: Define the Zod schema for the viewing form (date, time, message). e2a07b7
 - [x] Task: Write tests for form validation (ensuring date and time are mandatory). e2a07b7
 - [x] Task: Implement the responsive split layout (Desktop: 2 cols, Mobile: Stacked). bd08c0f
 - [x] Task: Implement form submission logic with a success Toast notification. e2a07b7
-- [~] Task: Final responsive behavior check and accessibility audit.
-- [ ] Task: Conductor - User Manual Verification 'Phase 4: Validation & Submission' (Protocol in workflow.md)
+- [x] Task: Final responsive behavior check and accessibility audit. 5ce454a
+- [x] Task: Conductor - User Manual Verification 'Phase 4: Validation & Submission' (Protocol in workflow.md) 5ce454a
