@@ -12,12 +12,8 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 2: UI Implementation' (Protocol in workflow.md) 24ab17a
 
 ## Phase 3: Backend Authentication Logic
-- [ ] Task: Implement Google OAuth API Route
-    - [ ] Write tests for Google authentication flow (TDD)
-    - [ ] Implement API route and callback handling
-- [ ] Task: Implement GitHub OAuth API Route
-    - [ ] Write tests for GitHub authentication flow (TDD)
-    - [ ] Implement API route and callback handling
+- [x] Task: Implement Google OAuth API Route aa772fa
+- [x] Task: Implement GitHub OAuth API Route aa772fa
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Backend Authentication Logic' (Protocol in workflow.md)
 
 ## Phase 4: User Data & Session Management
