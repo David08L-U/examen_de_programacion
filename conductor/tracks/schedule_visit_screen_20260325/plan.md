@@ -19,12 +19,12 @@ Implement the "Schedule a Viewing" screen as a standalone dynamic route, integra
 - [x] Task: Implement basic layout (Back button and page title) to pass tests. fc4639b
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Routing & Foundation' (Protocol in workflow.md) 9343606
 
-### Phase 2: Data Integration & Summary Card
+### Phase 2: Data Integration & Summary Card [checkpoint: fdfd0a8]
 - [x] Task: Write tests for fetching property data by ID on the scheduling page. ce59e9e
 - [x] Task: Implement property data fetching and handle "not found" cases. ce59e9e
 - [x] Task: Write tests for the `PropertySummaryCard` component. 4c7990a
 - [x] Task: Implement `PropertySummaryCard` using existing `Property` type and shadcn `Card`. 4c7990a
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: Data Integration & Summary Card' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 2: Data Integration & Summary Card' (Protocol in workflow.md) fdfd0a8
 
 ### Phase 3: Form Implementation (Date & Time)
 - [ ] Task: Install/Ensure `shadcn/ui` components are available: `calendar`, `card`, `avatar`, `badge`, `separator`, `textarea`, `label`, `aspect-ratio`, `toast`.
