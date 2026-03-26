@@ -33,3 +33,6 @@
 - [x] Task: Mobile Optimization and Dark Mode Check for Admin 1e526a1
     - [ ] Ensure admin dashboard is usable on small screens and follows dark mode guidelines.
 - [x] Task: Conductor - User Manual Verification 'Phase 4: Status Management & Final Polish [checkpoint: 8721ea5]' (Protocol in workflow.md)
+
+## Phase: Review Fixes
+- [x] Task: Apply review suggestions 32157d8
