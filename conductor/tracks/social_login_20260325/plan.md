@@ -2,7 +2,7 @@
 
 ## Phase 1: Foundation (OAuth Setup)
 - [x] Task: Configure Google OAuth credentials in environment c29bf79
-- [ ] Task: Configure GitHub OAuth credentials in environment
+- [x] Task: Configure GitHub OAuth credentials in environment c29bf79
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation' (Protocol in workflow.md)
 
 ## Phase 2: UI Implementation (Login Screen)
