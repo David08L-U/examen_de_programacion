@@ -22,8 +22,8 @@ Implement the "Schedule a Viewing" screen as a standalone dynamic route, integra
 ### Phase 2: Data Integration & Summary Card
 - [x] Task: Write tests for fetching property data by ID on the scheduling page. ce59e9e
 - [x] Task: Implement property data fetching and handle "not found" cases. ce59e9e
-- [ ] Task: Write tests for the `PropertySummaryCard` component.
-- [ ] Task: Implement `PropertySummaryCard` using existing `Property` type and shadcn `Card`.
+- [x] Task: Write tests for the `PropertySummaryCard` component. 4c7990a
+- [x] Task: Implement `PropertySummaryCard` using existing `Property` type and shadcn `Card`. 4c7990a
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Data Integration & Summary Card' (Protocol in workflow.md)
 
 ### Phase 3: Form Implementation (Date & Time)
