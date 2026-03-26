@@ -13,7 +13,7 @@ Implement the "Schedule a Viewing" screen as a standalone dynamic route, integra
 ## Implementation Steps
 
 ### Phase 1: Routing & Foundation
-- [ ] Task: Create the dynamic route directory `app/properties/[id]/schedule/` and a basic `page.tsx`.
+- [x] Task: Create the dynamic route directory `app/(public)/[id]/schedule/` and a basic `page.tsx`. e00dda0
 - [ ] Task: Update the "Schedule Visit" button in `PropertyActions.tsx` to link to this new route.
 - [ ] Task: Write tests to verify the route is accessible and receives the correct property `id`.
 - [ ] Task: Implement basic layout (Back button and page title) to pass tests.
@@ -27,16 +27,18 @@ Implement the "Schedule a Viewing" screen as a standalone dynamic route, integra
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Data Integration & Summary Card' (Protocol in workflow.md)
 
 ### Phase 3: Form Implementation (Date & Time)
-- [ ] Task: Install/Ensure `shadcn/ui` components are available: `calendar`, `popover`, `toast`.
+- [ ] Task: Install/Ensure `shadcn/ui` components are available: `calendar`, `card`, `avatar`, `badge`, `separator`, `textarea`, `label`, `aspect-ratio`, `toast`.
 - [ ] Task: Write tests for the `Calendar` integration and date selection state.
 - [ ] Task: Implement the `Calendar` date picker using `React Hook Form`.
 - [ ] Task: Write tests for the `TimeSlotPicker` component (selection and disabled states).
-- [ ] Task: Implement `TimeSlotPicker` with static mock slots.
+- [ ] Task: Implement `TimeSlotPicker` with static mock slots using shadcn `Button` grid.
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Form Implementation' (Protocol in workflow.md)
 
 ### Phase 4: Validation & Submission
+- [ ] Task: Implement the "Message for the agent" field using shadcn `Textarea` and `Label`.
 - [ ] Task: Define the Zod schema for the viewing form (date, time, message).
 - [ ] Task: Write tests for form validation (ensuring date and time are mandatory).
+- [ ] Task: Implement the responsive split layout (Desktop: 2 cols, Mobile: Stacked).
 - [ ] Task: Implement form submission logic with a success Toast notification.
 - [ ] Task: Final responsive behavior check and accessibility audit.
 - [ ] Task: Conductor - User Manual Verification 'Phase 4: Validation & Submission' (Protocol in workflow.md)
