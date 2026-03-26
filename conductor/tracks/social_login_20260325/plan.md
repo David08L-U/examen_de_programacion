@@ -14,7 +14,7 @@
 ## Phase 3: Backend Authentication Logic
 - [x] Task: Implement Google OAuth API Route aa772fa
 - [x] Task: Implement GitHub OAuth API Route aa772fa
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Backend Authentication Logic' (Protocol in workflow.md)
+- [~] Task: Conductor - User Manual Verification 'Phase 3: Backend Authentication Logic' (Protocol in workflow.md)
 
 ## Phase 4: User Data & Session Management
 - [ ] Task: Implement Unified User Registration/Login Logic
