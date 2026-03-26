@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { mockProperties } from '@/lib/mock-data';
 import { notFound } from 'next/navigation';
+import { PropertySummaryCard } from '@/components/PropertySummaryCard';
 
 export default async function ScheduleViewingPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -35,12 +36,7 @@ export default async function ScheduleViewingPage({ params }: { params: Promise<
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 bg-background rounded-2xl p-6 md:p-10 shadow-sm border border-border">
           <div className="lg:col-span-5">
-            <div className="h-64 bg-muted rounded-xl flex items-center justify-center text-muted-foreground border-2 border-dashed border-border p-6 text-center">
-              <div>
-                <p className="font-bold text-foreground mb-2">{property.title}</p>
-                <p className="text-sm">Property Summary Card Component will go here</p>
-              </div>
-            </div>
+            <PropertySummaryCard property={property} />
           </div>
           <div className="lg:col-span-7">
             <div className="h-96 bg-muted rounded-xl flex items-center justify-center text-muted-foreground border-2 border-dashed border-border">
