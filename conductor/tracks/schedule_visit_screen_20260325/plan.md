@@ -1,0 +1,42 @@
+# Implementation Plan: Schedule a Viewing Screen
+
+## Objective
+Implement the "Schedule a Viewing" screen as a standalone dynamic route, integrating property data from `mock-data.ts` and using `shadcn/ui` components for date and time selection.
+
+## Key Files & Context
+- `app/properties/[id]/schedule/page.tsx`: New route for the scheduling screen.
+- `components/PropertySummaryCard.tsx`: (New) Reusable component for the property summary.
+- `components/TimeSlotPicker.tsx`: (New) Component for selecting time slots.
+- `lib/mock-data.ts`: Source for property details.
+- `workflow.md`: Reference for TDD and verification protocols.
+
+## Implementation Steps
+
+### Phase 1: Routing & Foundation
+- [ ] Task: Create the dynamic route directory `app/properties/[id]/schedule/` and a basic `page.tsx`.
+- [ ] Task: Update the "Schedule Visit" button in `PropertyActions.tsx` to link to this new route.
+- [ ] Task: Write tests to verify the route is accessible and receives the correct property `id`.
+- [ ] Task: Implement basic layout (Back button and page title) to pass tests.
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Routing & Foundation' (Protocol in workflow.md)
+
+### Phase 2: Data Integration & Summary Card
+- [ ] Task: Write tests for fetching property data by ID on the scheduling page.
+- [ ] Task: Implement property data fetching and handle "not found" cases.
+- [ ] Task: Write tests for the `PropertySummaryCard` component.
+- [ ] Task: Implement `PropertySummaryCard` using existing `Property` type and shadcn `Card`.
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Data Integration & Summary Card' (Protocol in workflow.md)
+
+### Phase 3: Form Implementation (Date & Time)
+- [ ] Task: Install/Ensure `shadcn/ui` components are available: `calendar`, `popover`, `toast`.
+- [ ] Task: Write tests for the `Calendar` integration and date selection state.
+- [ ] Task: Implement the `Calendar` date picker using `React Hook Form`.
+- [ ] Task: Write tests for the `TimeSlotPicker` component (selection and disabled states).
+- [ ] Task: Implement `TimeSlotPicker` with static mock slots.
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Form Implementation' (Protocol in workflow.md)
+
+### Phase 4: Validation & Submission
+- [ ] Task: Define the Zod schema for the viewing form (date, time, message).
+- [ ] Task: Write tests for form validation (ensuring date and time are mandatory).
+- [ ] Task: Implement form submission logic with a success Toast notification.
+- [ ] Task: Final responsive behavior check and accessibility audit.
+- [ ] Task: Conductor - User Manual Verification 'Phase 4: Validation & Submission' (Protocol in workflow.md)
