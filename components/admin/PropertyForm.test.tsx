@@ -83,6 +83,7 @@ describe("PropertyForm", () => {
     fireEvent.change(screen.getByLabelText(/Address/i), { target: { value: "Addr" } });
     fireEvent.change(screen.getByLabelText(/City\/State/i), { target: { value: "Loc" } });
     fireEvent.change(screen.getByLabelText(/Area/i), { target: { value: "100" } });
+    fireEvent.change(screen.getByLabelText(/Property Description/i), { target: { value: "Test description" } });
     
     fireEvent.click(submitButton);
     

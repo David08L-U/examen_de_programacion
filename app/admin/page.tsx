@@ -61,12 +61,14 @@ export default function AdminDashboardPage() {
             setIsModalOpen(open);
             if (!open) setEditingProperty(null);
           }}>
-            <DialogTrigger asChild>
-              <Button className="bg-[#006655] hover:bg-[#005244] text-white flex items-center gap-2">
-                <Plus className="h-4 w-4" />
-                Add New Property
-              </Button>
-            </DialogTrigger>
+            <DialogTrigger 
+              render={
+                <Button className="bg-[#006655] hover:bg-[#005244] text-white flex items-center gap-2">
+                  <Plus className="h-4 w-4" />
+                  Add New Property
+                </Button>
+              }
+            />
             <DialogContent className="sm:max-w-[600px] border-none shadow-lg">
               <DialogHeader>
                 <DialogTitle className="text-xl font-bold text-[#19322F]">

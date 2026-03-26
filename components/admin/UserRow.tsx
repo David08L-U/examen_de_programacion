@@ -136,18 +136,19 @@ export function UserRow({ user }: UserRowProps) {
       {/* Actions */}
       <div className="flex items-center justify-end w-full md:w-32 mt-2 md:mt-0">
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button 
-              variant="outline" 
-              size="sm" 
-              className="w-full md:w-auto h-9 md:h-8 border-gray-200 text-gray-600 hover:text-mosque hover:border-mosque transition-all"
-            >
-              Change Role
-              <ChevronDown className="ml-1 h-4 w-4" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56 md:w-48">
-            <DropdownMenuItem>
+          <DropdownMenuTrigger 
+            render={
+              <Button
+                variant="outline"
+                size="sm"
+                className="w-full md:w-auto h-9 md:h-8 border-gray-200 text-gray-600 hover:text-mosque hover:border-mosque transition-all"
+              >
+                Change Role
+                <ChevronDown className="ml-1 h-4 w-4" />
+              </Button>
+            }
+          />
+          <DropdownMenuContent align="end" className="w-56 md:w-48">            <DropdownMenuItem>
               <Shield className="mr-2 h-4 w-4" />
               <span>Administrator</span>
             </DropdownMenuItem>

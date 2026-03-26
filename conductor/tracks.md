@@ -14,5 +14,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [ ] **Track: Implement Schedule a Viewing Screen**
+- [~] **Track: Implement Schedule a Viewing Screen**
   *Link: [./tracks/schedule_visit_screen_20260325/](./tracks/schedule_visit_screen_20260325/)*

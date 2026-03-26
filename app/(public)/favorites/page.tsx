@@ -25,8 +25,10 @@ export default function FavoritesPage() {
     alert('Booking feature coming soon');
   };
 
-  const handleSort = (value: string) => {
-    sortFavorites(value as SortOption);
+  const handleSort = (value: string | null) => {
+    if (value) {
+      sortFavorites(value as SortOption);
+    }
   };
 
   return (
@@ -121,19 +123,6 @@ export default function FavoritesPage() {
           </Card>
         )}
       </main>
-
-      <footer className="bg-background mt-auto border-t py-8">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
-          <div className="text-muted-foreground text-sm mb-4 md:mb-0">
-            © 2026 LUXU Inc. All rights reserved.
-          </div>
-          <div className="flex space-x-6">
-            <Link className="text-muted-foreground hover:text-primary transition-colors text-sm" href="#">Privacy</Link>
-            <Link className="text-muted-foreground hover:text-primary transition-colors text-sm" href="#">Terms</Link>
-            <Link className="text-muted-foreground hover:text-primary transition-colors text-sm" href="#">Support</Link>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

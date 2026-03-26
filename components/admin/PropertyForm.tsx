@@ -38,10 +38,10 @@ const formSchema = z.object({
   bathrooms: z.number().min(0),
   area: z.number().positive("Area must be positive"),
   yearBuilt: z.number().optional(),
-  parking: z.number().min(0).optional(),
-  description: z.string().optional(),
-  amenities: z.array(z.string()).default([]),
-  images: z.array(z.string()).default([]),
+  parking: z.number().optional(),
+  description: z.string().min(1, "Description is required"),
+  amenities: z.array(z.string()),
+  images: z.array(z.string()),
 });
 
 type FormValues = z.infer<typeof formSchema>;

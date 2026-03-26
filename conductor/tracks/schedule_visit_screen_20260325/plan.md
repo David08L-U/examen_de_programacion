@@ -14,7 +14,7 @@ Implement the "Schedule a Viewing" screen as a standalone dynamic route, integra
 
 ### Phase 1: Routing & Foundation
 - [x] Task: Create the dynamic route directory `app/(public)/[id]/schedule/` and a basic `page.tsx`. e00dda0
-- [ ] Task: Update the "Schedule Visit" button in `PropertyActions.tsx` to link to this new route.
+- [~] Task: Update the "Schedule Visit" button in `PropertyActions.tsx` to link to this new route.
 - [ ] Task: Write tests to verify the route is accessible and receives the correct property `id`.
 - [ ] Task: Implement basic layout (Back button and page title) to pass tests.
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Routing & Foundation' (Protocol in workflow.md)
