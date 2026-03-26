@@ -13,12 +13,13 @@ vi.mock('next/navigation', async (importOriginal) => {
 });
 
 describe('ScheduleViewingPage', () => {
-  it('renders the page title and displays the property ID', async () => {
+  it('renders the page title and back link', async () => {
     const params = Promise.resolve({ id: 'test-property-123' });
     const Page = await ScheduleViewingPage({ params });
     render(Page);
     
     expect(screen.getByText(/Schedule a Viewing/i)).toBeInTheDocument();
-    expect(screen.getByText(/Property ID: test-property-123/i)).toBeInTheDocument();
+    const backLink = screen.getByRole('link', { name: /Back to property details/i });
+    expect(backLink).toHaveAttribute('href', '/test-property-123');
   });
 });
