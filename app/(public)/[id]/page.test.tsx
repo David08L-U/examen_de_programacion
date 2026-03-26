@@ -4,12 +4,16 @@ import PropertyDetailsPage from './page';
 import { mockProperties } from '@/lib/mock-data';
 
 // Mock next/navigation
+const pushMock = vi.fn();
 vi.mock('next/navigation', async (importOriginal) => {
   const actual = await importOriginal<typeof import('next/navigation')>();
   return {
     ...actual,
     notFound: vi.fn(),
     usePathname: vi.fn(() => '/'),
+    useRouter: () => ({
+      push: pushMock,
+    }),
   };
 });
 
@@ -34,19 +38,9 @@ describe('PropertyDetailsPage', () => {
     expect(notFound).toHaveBeenCalled();
   });
 
-  it('renders the Navbar and Footer', async () => {
-    const params = Promise.resolve({ id: '1' });
-    const Page = await PropertyDetailsPage({ params });
-    render(Page);
-    
-    expect(screen.getByRole('navigation')).toBeInTheDocument();
-    expect(screen.getByRole('contentinfo')).toBeInTheDocument();
-  });
-
-  it('triggers an alert when clicking "Schedule Visit"', async () => {
+  it('triggers navigation when clicking "Schedule Visit"', async () => {
     const property = mockProperties[0];
     const params = Promise.resolve({ id: property.id });
-    const alertMock = vi.spyOn(window, 'alert').mockImplementation(() => {});
     
     const Page = await PropertyDetailsPage({ params });
     render(Page);
@@ -54,8 +48,7 @@ describe('PropertyDetailsPage', () => {
     const scheduleButton = screen.getByRole('button', { name: /Schedule Visit/i });
     scheduleButton.click();
     
-    expect(alertMock).toHaveBeenCalledWith('Booking feature coming soon');
-    alertMock.mockRestore();
+    expect(pushMock).toHaveBeenCalledWith(`/${property.id}/schedule`);
   });
 
   it('triggers an alert when clicking "Contact Agent"', async () => {

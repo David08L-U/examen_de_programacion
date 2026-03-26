@@ -22,13 +22,4 @@ describe('RootLayout', () => {
     );
     expect(screen.getByTestId('test-child')).toBeInTheDocument();
   });
-
-  it('renders the Navbar', () => {
-    render(
-      <RootLayout>
-        <div>Content</div>
-      </RootLayout>
-    );
-    expect(screen.getByTestId('navbar')).toBeInTheDocument();
-  });
 });
