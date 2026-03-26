@@ -1,9 +1,17 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
+import { mockProperties } from '@/lib/mock-data';
+import { notFound } from 'next/navigation';
 
 export default async function ScheduleViewingPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  const property = mockProperties.find((p) => p.id === id);
+
+  if (!property) {
+    notFound();
+    return null;
+  }
   
   return (
     <div className="flex-1 flex flex-col items-center py-8 px-4 md:px-8 bg-muted/10 min-h-full">
@@ -25,11 +33,13 @@ export default async function ScheduleViewingPage({ params }: { params: Promise<
           Choose a date and time to tour the property in person.
         </p>
         
-        {/* Placeholder for the main content */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 bg-background rounded-2xl p-6 md:p-10 shadow-sm border border-border">
           <div className="lg:col-span-5">
-            <div className="h-64 bg-muted rounded-xl flex items-center justify-center text-muted-foreground border-2 border-dashed border-border">
-              Property Summary Placeholder
+            <div className="h-64 bg-muted rounded-xl flex items-center justify-center text-muted-foreground border-2 border-dashed border-border p-6 text-center">
+              <div>
+                <p className="font-bold text-foreground mb-2">{property.title}</p>
+                <p className="text-sm">Property Summary Card Component will go here</p>
+              </div>
             </div>
           </div>
           <div className="lg:col-span-7">
