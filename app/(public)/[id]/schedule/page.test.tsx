@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import ScheduleViewingPage from './page';
 import { mockProperties } from '@/lib/mock-data';
@@ -36,6 +36,23 @@ describe('ScheduleViewingPage', () => {
     const textarea = screen.getByPlaceholderText(/Any specific questions or requests?/i);
     fireEvent.change(textarea, { target: { value: 'Looking forward to it!' } });
     expect((textarea as HTMLTextAreaElement).value).toBe('Looking forward to it!');
+  });
+
+  it('submits the form successfully', async () => {
+    const property = mockProperties[0];
+    (useParams as any).mockReturnValue({ id: property.id });
+    const alertMock = vi.spyOn(window, 'alert').mockImplementation(() => {});
+    
+    render(<ScheduleViewingPage />);
+    
+    const submitButton = screen.getByRole('button', { name: /Confirm Visit/i });
+    fireEvent.click(submitButton);
+    
+    await waitFor(() => {
+      expect(alertMock).toHaveBeenCalledWith(expect.stringContaining('Visit scheduled successfully'));
+    });
+    
+    alertMock.mockRestore();
   });
 
   it('calls notFound() for invalid ID', async () => {

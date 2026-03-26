@@ -35,8 +35,8 @@ Implement the "Schedule a Viewing" screen as a standalone dynamic route, integra
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Form Implementation' (Protocol in workflow.md) edf2b3e
 
 ### Phase 4: Validation & Submission
-- [ ] Task: Implement the "Message for the agent" field using shadcn `Textarea` and `Label`.
-- [ ] Task: Define the Zod schema for the viewing form (date, time, message).
+- [~] Task: Implement the "Message for the agent" field using shadcn `Textarea` and `Label`.
+- [~] Task: Define the Zod schema for the viewing form (date, time, message).
 - [ ] Task: Write tests for form validation (ensuring date and time are mandatory).
 - [ ] Task: Implement the responsive split layout (Desktop: 2 cols, Mobile: Stacked).
 - [ ] Task: Implement form submission logic with a success Toast notification.

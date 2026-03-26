@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { mockProperties } from '@/lib/mock-data';
@@ -11,15 +11,35 @@ import { TimeSlotPicker } from '@/components/TimeSlotPicker';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { useForm, Controller } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+
+const formSchema = z.object({
+  date: z.date({
+    required_error: "Please select a date",
+  }),
+  time: z.string({
+    required_error: "Please select a time slot",
+  }).min(1, "Please select a time slot"),
+  message: z.string().optional(),
+});
+
+type FormValues = z.infer<typeof formSchema>;
 
 export default function ScheduleViewingPage() {
   const params = useParams();
   const id = params.id as string;
   const property = mockProperties.find((p) => p.id === id);
 
-  const [date, setDate] = useState<Date | undefined>(new Date(2023, 9, 8)); // Default to Oct 8, 2023
-  const [time, setTime] = useState<string | undefined>("10:00 AM");
-  const [message, setMessage] = useState("");
+  const { control, handleSubmit, formState: { errors } } = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      date: new Date(2023, 9, 8),
+      time: "10:00 AM",
+      message: "",
+    }
+  });
 
   if (!property) {
     notFound();
@@ -32,6 +52,11 @@ export default function ScheduleViewingPage() {
   ];
 
   const disabledSlots = ["01:00 PM"];
+
+  const onSubmit = (data: FormValues) => {
+    console.log("Form Submitted:", data);
+    alert(`Visit scheduled successfully for ${data.date.toLocaleDateString()} at ${data.time}`);
+  };
 
   return (
     <div className="flex-1 flex flex-col items-center py-8 px-4 md:px-8 bg-muted/10 min-h-full">
@@ -46,7 +71,7 @@ export default function ScheduleViewingPage() {
       </div>
       
       <div className="w-full max-w-6xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 bg-background rounded-2xl overflow-hidden shadow-2xl shadow-primary/5 border border-border">
+        <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 lg:grid-cols-12 gap-0 bg-background rounded-2xl overflow-hidden shadow-2xl shadow-primary/5 border border-border">
           {/* Left Column - Summary */}
           <div className="lg:col-span-5 bg-slate-50/50 p-6 md:p-10 border-r border-border">
             <PropertySummaryCard property={property} />
@@ -66,11 +91,18 @@ export default function ScheduleViewingPage() {
 
               {/* Date Selection */}
               <div className="space-y-4">
-                <Calendar 
-                  value={date} 
-                  onChange={setDate}
-                  className="p-0"
+                <Controller
+                  name="date"
+                  control={control}
+                  render={({ field }) => (
+                    <Calendar 
+                      value={field.value} 
+                      onChange={field.onChange}
+                      className="p-0"
+                    />
+                  )}
                 />
+                {errors.date && <p className="text-xs text-destructive font-medium">{errors.date.message}</p>}
               </div>
 
               {/* Time Selection */}
@@ -78,12 +110,19 @@ export default function ScheduleViewingPage() {
                 <Label className="text-[10px] font-bold text-nordic uppercase tracking-widest">
                   Available Times
                 </Label>
-                <TimeSlotPicker 
-                  slots={timeSlots} 
-                  value={time} 
-                  onChange={setTime}
-                  disabledSlots={disabledSlots}
+                <Controller
+                  name="time"
+                  control={control}
+                  render={({ field }) => (
+                    <TimeSlotPicker 
+                      slots={timeSlots} 
+                      value={field.value} 
+                      onChange={field.onChange}
+                      disabledSlots={disabledSlots}
+                    />
+                  )}
                 />
+                {errors.time && <p className="text-xs text-destructive font-medium">{errors.time.message}</p>}
               </div>
 
               {/* Message */}
@@ -94,28 +133,33 @@ export default function ScheduleViewingPage() {
                   </Label>
                   <span className="text-[10px] text-slate-400 font-medium">(Optional)</span>
                 </div>
-                <Textarea 
-                  id="message"
-                  placeholder="Any specific questions or requests?"
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  className="min-h-[100px] bg-slate-50/50 border-slate-200 focus:bg-background transition-all resize-none rounded-xl"
+                <Controller
+                  name="message"
+                  control={control}
+                  render={({ field }) => (
+                    <Textarea 
+                      {...field}
+                      id="message"
+                      placeholder="Any specific questions or requests?"
+                      className="min-h-[100px] bg-slate-50/50 border-slate-200 focus:bg-background transition-all resize-none rounded-xl"
+                    />
+                  )}
                 />
               </div>
             </div>
 
             {/* Footer Actions */}
             <div className="pt-8 mt-8 border-t border-slate-100 flex items-center justify-end gap-4">
-              <Button variant="ghost" className="text-slate-500 font-bold hover:text-nordic" asChild>
+              <Button type="button" variant="ghost" className="text-slate-500 font-bold hover:text-nordic" asChild>
                 <Link href={`/${id}`}>Cancel</Link>
               </Button>
-              <Button className="bg-primary hover:bg-primary/90 text-white font-bold py-6 px-8 rounded-xl shadow-lg shadow-primary/20 transition-all flex items-center gap-2">
+              <Button type="submit" className="bg-primary hover:bg-primary/90 text-white font-bold py-6 px-8 rounded-xl shadow-lg shadow-primary/20 transition-all flex items-center gap-2">
                 Confirm Visit
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </div>
           </div>
-        </div>
+        </form>
       </div>
     </div>
   );
