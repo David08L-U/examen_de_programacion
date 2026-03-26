@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Property } from "@/types/property";
 import { Edit2, Trash2, Bed, Bath, Maximize } from "lucide-react";
+import Image from "next/image";
 
 interface PropertyManagementTableProps {
   properties: Property[];
@@ -62,10 +63,11 @@ export default function PropertyManagementTable({ properties, onEdit, onDelete }
                   <div className="flex items-center gap-4">
                     <div className="h-16 w-24 rounded-md bg-gray-100 overflow-hidden flex-shrink-0 relative">
                       {property.images && property.images.length > 0 && (
-                        <img
+                        <Image
                           src={property.images[0]}
                           alt={property.title}
-                          className="object-cover w-full h-full"
+                          fill
+                          className="object-cover"
                         />
                       )}
                     </div>

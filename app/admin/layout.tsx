@@ -64,7 +64,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
 
       {/* Footer (Optional, based on visual analysis) */}
       <footer className="border-t py-6 text-center text-sm text-[#5C706D] dark:border-[#19322F]">
-        © 2023 Haven Property Management. All rights reserved.
+        © 2026 Haven Property Management. All rights reserved.
       </footer>
     </div>
   );
