@@ -17,8 +17,8 @@ export default function LoginPage() {
           <div className="inline-flex items-center justify-center w-14 h-14 bg-[#006655] rounded-xl mb-6 shadow-lg text-white">
             <Building2 className="size-8" />
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-[#19322F] dark:text-white mb-2">Welcome to LuxeEstate</h1>
-          <p className="text-[#19322F]/60 dark:text-gray-400">Unlock exclusive properties worldwide.</p>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#19322F] dark:text-white mb-2">Welcome to LuxeEstate</h1>
+          <p className="text-sm sm:text-base text-[#19322F]/60 dark:text-gray-400">Unlock exclusive properties worldwide.</p>
         </div>
 
         <Card className="bg-white dark:bg-[#152e2a] rounded-2xl shadow-xl p-0 border-white/50 dark:border-[#006655]/20 backdrop-blur-sm overflow-hidden">
