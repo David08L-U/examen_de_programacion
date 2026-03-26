@@ -1,10 +1,17 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
+import { useRouter } from 'next/navigation';
 
-export function PropertyActions() {
+interface PropertyActionsProps {
+  propertyId: string;
+}
+
+export function PropertyActions({ propertyId }: PropertyActionsProps) {
+  const router = useRouter();
+
   const handleScheduleVisit = () => {
-    alert('Booking feature coming soon');
+    router.push(`/${propertyId}/schedule`);
   };
 
   const handleContactAgent = () => {
