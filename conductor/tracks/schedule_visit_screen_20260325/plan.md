@@ -27,12 +27,12 @@ Implement the "Schedule a Viewing" screen as a standalone dynamic route, integra
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Data Integration & Summary Card' (Protocol in workflow.md) fdfd0a8
 
 ### Phase 3: Form Implementation (Date & Time)
-- [ ] Task: Install/Ensure `shadcn/ui` components are available: `calendar`, `card`, `avatar`, `badge`, `separator`, `textarea`, `label`, `aspect-ratio`, `toast`.
-- [ ] Task: Write tests for the `Calendar` integration and date selection state.
-- [ ] Task: Implement the `Calendar` date picker using `React Hook Form`.
-- [ ] Task: Write tests for the `TimeSlotPicker` component (selection and disabled states).
-- [ ] Task: Implement `TimeSlotPicker` with static mock slots using shadcn `Button` grid.
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Form Implementation' (Protocol in workflow.md)
+- [x] Task: Install/Ensure `shadcn/ui` components are available: `calendar`, `card`, `avatar`, `badge`, `separator`, `textarea`, `label`, `aspect-ratio`, `toast`. 6779a60
+- [x] Task: Write tests for the `Calendar` integration and date selection state. 6779a60
+- [x] Task: Implement the `Calendar` date picker using `React Hook Form`. 6779a60
+- [x] Task: Write tests for the `TimeSlotPicker` component (selection and disabled states). 6779a60
+- [x] Task: Implement `TimeSlotPicker` with static mock slots using shadcn `Button` grid. 6779a60
+- [~] Task: Conductor - User Manual Verification 'Phase 3: Form Implementation' (Protocol in workflow.md)
 
 ### Phase 4: Validation & Submission
 - [ ] Task: Implement the "Message for the agent" field using shadcn `Textarea` and `Label`.

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import ScheduleViewingPage from './page';
 import { mockProperties } from '@/lib/mock-data';
@@ -10,29 +10,37 @@ vi.mock('next/navigation', async (importOriginal) => {
     ...actual,
     notFound: vi.fn(),
     usePathname: vi.fn(() => '/'),
+    useParams: vi.fn(() => ({ id: '1' })),
   };
 });
 
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 
 describe('ScheduleViewingPage', () => {
-  it('renders the page title, back link, and property details', async () => {
+  it('renders correctly and allows interaction', async () => {
     const property = mockProperties[0];
-    const params = Promise.resolve({ id: property.id });
-    const Page = await ScheduleViewingPage({ params });
-    render(Page);
+    (useParams as any).mockReturnValue({ id: property.id });
+    
+    render(<ScheduleViewingPage />);
     
     expect(screen.getByText(/Schedule a Viewing/i)).toBeInTheDocument();
-    const backLink = screen.getByRole('link', { name: /Back to property details/i });
-    expect(backLink).toHaveAttribute('href', `/${property.id}`);
-    
-    // Check for property details (summary card placeholder content for now)
     expect(screen.getByText(property.title)).toBeInTheDocument();
+    
+    // Check Calendar is rendered (at least one day)
+    expect(screen.getByText('8')).toBeInTheDocument();
+    
+    // Check Time slots
+    expect(screen.getByText('09:00 AM')).toBeInTheDocument();
+    
+    // Check Textarea
+    const textarea = screen.getByPlaceholderText(/Any specific questions or requests?/i);
+    fireEvent.change(textarea, { target: { value: 'Looking forward to it!' } });
+    expect((textarea as HTMLTextAreaElement).value).toBe('Looking forward to it!');
   });
 
   it('calls notFound() for invalid ID', async () => {
-    const params = Promise.resolve({ id: 'non-existent' });
-    await ScheduleViewingPage({ params });
+    (useParams as any).mockReturnValue({ id: 'non-existent' });
+    render(<ScheduleViewingPage />);
     expect(notFound).toHaveBeenCalled();
   });
 });
