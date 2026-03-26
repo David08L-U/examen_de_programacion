@@ -17,9 +17,9 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Backend Authentication Logic' (Protocol in workflow.md) cac3030
 
 ## Phase 4: User Data & Session Management
-- [ ] Task: Implement Unified User Registration/Login Logic
-    - [ ] Write tests for account creation/retrieval (TDD)
-    - [ ] Implement logic to save full name, email, and avatar
+- [x] Task: Implement Unified User Registration/Login Logic 3101275
+    - [x] Write tests for account creation/retrieval (TDD)
+    - [x] Implement logic to save full name, email, and avatar
 - [ ] Task: Implement Session Persistence and Redirect
     - [ ] Write tests for session handling and redirect to `/` (TDD)
     - [ ] Implement JWT or session-based persistence
