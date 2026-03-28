@@ -9,7 +9,7 @@
 ## Phase 2: Database Schema Implementation
 - [x] Task: Create `categories` table (id, name, slug, created_at) (09cbcc1)
 - [x] Task: Create `properties` table with all fields (id, title, description, price, status, bedrooms, bathrooms, area, images, amenities, latitude, longitude, slug, category_id, created_at, updated_at) (db3630c)
-- [ ] Task: Define foreign key relationship between `properties` and `categories`
+- [x] Task: Define foreign key relationship between `properties` and `categories` (e10a983)
 - [ ] Task: Configure initial Supabase Auth settings (Email/Password, etc.)
 - [ ] Task: Conductor - User Manual Verification 'Database Schema Implementation' (Protocol in workflow.md)
 
