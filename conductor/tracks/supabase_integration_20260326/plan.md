@@ -7,7 +7,7 @@
 - [x] Task: Conductor - User Manual Verification 'Environment and Connection Setup' (Protocol in workflow.md) (checkpoint: 4213e9b)
 
 ## Phase 2: Database Schema Implementation
-- [ ] Task: Create `categories` table (id, name, slug, created_at)
+- [x] Task: Create `categories` table (id, name, slug, created_at) (09cbcc1)
 - [ ] Task: Create `properties` table with all fields (id, title, description, price, status, bedrooms, bathrooms, area, images, amenities, latitude, longitude, slug, category_id, created_at, updated_at)
 - [ ] Task: Define foreign key relationship between `properties` and `categories`
 - [ ] Task: Configure initial Supabase Auth settings (Email/Password, etc.)
