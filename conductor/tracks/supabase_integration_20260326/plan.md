@@ -3,8 +3,8 @@
 ## Phase 1: Environment and Connection Setup
 - [x] Task: Configure Supabase environment variables in `.env.local`
 - [x] Task: Set up Supabase client with "App Framework" for Next.js (9fb6bdc)
-- [ ] Task: Link Supabase MCP using `.env.local` configuration for migration management
-- [ ] Task: Conductor - User Manual Verification 'Environment and Connection Setup' (Protocol in workflow.md)
+- [x] Task: Link Supabase MCP using `.env.local` configuration for migration management (605fb9f)
+- [x] Task: Conductor - User Manual Verification 'Environment and Connection Setup' (Protocol in workflow.md) (checkpoint: 4213e9b)
 
 ## Phase 2: Database Schema Implementation
 - [ ] Task: Create `categories` table (id, name, slug, created_at)
