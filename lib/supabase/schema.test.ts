@@ -54,4 +54,20 @@ describe('Supabase Schema', () => {
       expect((prop.amenities as any[]).length).toBeGreaterThan(0)
     })
   })
+
+  test('property slugs should be unique and URL-friendly', async () => {
+    const { data: slugs, error } = await supabase
+      .from('properties')
+      .select('slug')
+
+    expect(error).toBeNull()
+    expect(slugs).not.toBeNull()
+
+    const slugSet = new Set()
+    slugs?.forEach((s) => {
+      expect(s.slug).toMatch(/^[a-z0-9-]+$/)
+      expect(slugSet.has(s.slug)).toBe(false)
+      slugSet.add(s.slug)
+    })
+  })
 })
