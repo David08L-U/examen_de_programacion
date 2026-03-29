@@ -36,4 +36,22 @@ describe('Supabase Schema', () => {
     expect(categoryCount).toBe(4)
     expect(propertyCount).toBe(30)
   })
+
+  test('properties should have at least 5 images, geolocation, and amenities', async () => {
+    const { data: properties, error } = await supabase
+      .from('properties')
+      .select('images, latitude, longitude, amenities')
+
+    expect(error).toBeNull()
+    expect(properties).not.toBeNull()
+
+    properties?.forEach((prop) => {
+      expect(prop.images).toBeInstanceOf(Array)
+      expect((prop.images as any[]).length).toBeGreaterThanOrEqual(5)
+      expect(prop.latitude).not.toBeNull()
+      expect(prop.longitude).not.toBeNull()
+      expect(prop.amenities).toBeInstanceOf(Array)
+      expect((prop.amenities as any[]).length).toBeGreaterThan(0)
+    })
+  })
 })
