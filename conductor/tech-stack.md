@@ -21,6 +21,11 @@
 - **React Hook Form:** For efficient, performant form state management and submission handling.
 - **Zod:** For robust, schema-based data validation and TypeScript type safety.
 
+## Backend & Database
+- **Supabase:** Used as the primary backend-as-a-service, providing a PostgreSQL database, authentication, and file storage.
+- **Supabase Auth:** Handles user registration, social logins (Google, GitHub), and session management.
+- **Supabase CLI:** Used for database migrations and local configuration management.
+
 ## Tooling & Workflow
 
 - **Package Manager:** npm (determined from `package-lock.json`).
