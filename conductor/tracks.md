@@ -14,5 +14,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [~] **Track: Supabase Integration and Property Data Setup**
+- [x] **Track: Supabase Integration and Property Data Setup**
 *Link: [./tracks/supabase_integration_20260326/](./tracks/supabase_integration_20260326/)*
