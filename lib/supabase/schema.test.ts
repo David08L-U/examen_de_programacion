@@ -21,4 +21,19 @@ describe('Supabase Schema', () => {
     // If the table does not exist, it should return an error
     expect(error).toBeNull()
   })
+
+  test('database should be seeded with categories and properties', async () => {
+    const { count: categoryCount, error: catError } = await supabase
+      .from('categories')
+      .select('*', { count: 'exact', head: true })
+
+    const { count: propertyCount, error: propError } = await supabase
+      .from('properties')
+      .select('*', { count: 'exact', head: true })
+
+    expect(catError).toBeNull()
+    expect(propError).toBeNull()
+    expect(categoryCount).toBe(4)
+    expect(propertyCount).toBe(30)
+  })
 })
