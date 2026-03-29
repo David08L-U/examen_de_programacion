@@ -10,7 +10,7 @@
 - [x] Task: Create `categories` table (id, name, slug, created_at) (09cbcc1)
 - [x] Task: Create `properties` table with all fields (id, title, description, price, status, bedrooms, bathrooms, area, images, amenities, latitude, longitude, slug, category_id, created_at, updated_at) (db3630c)
 - [x] Task: Define foreign key relationship between `properties` and `categories` (e10a983)
-- [ ] Task: Configure initial Supabase Auth settings (Email/Password, etc.)
+- [x] Task: Configure initial Supabase Auth settings (Email/Password, etc.) (809ff87)
 - [ ] Task: Conductor - User Manual Verification 'Database Schema Implementation' (Protocol in workflow.md)
 
 ## Phase 3: Seed Data and Validation
