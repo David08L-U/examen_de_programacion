@@ -82,7 +82,7 @@ const seedData = {
   properties
 };
 
-const outputDir = path.join(process.cwd(), 'prd', 'resourses');
+const outputDir = path.join(process.cwd(), 'prd', 'resources');
 if (!fs.existsSync(outputDir)) {
   fs.mkdirSync(outputDir, { recursive: true });
 }

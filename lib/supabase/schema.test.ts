@@ -1,7 +1,13 @@
 import { expect, test, describe } from 'vitest'
 import { supabase } from './client'
 
-describe('Supabase Schema', () => {
+const skipIntegrationTests = 
+  !process.env.NEXT_PUBLIC_SUPABASE_URL || 
+  process.env.NEXT_PUBLIC_SUPABASE_URL === 'https://example.supabase.co' ||
+  !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY ||
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY === 'test-key'
+
+describe.runIf(!skipIntegrationTests)('Supabase Schema', () => {
   test('categories table should exist and have the correct structure', async () => {
     const { data, error } = await supabase
       .from('categories')

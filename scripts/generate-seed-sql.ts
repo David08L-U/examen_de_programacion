@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const seedDataPath = path.join(process.cwd(), 'prd', 'resourses', 'seed_data.json');
+const seedDataPath = path.join(process.cwd(), 'prd', 'resources', 'seed_data.json');
 const seedData = JSON.parse(fs.readFileSync(seedDataPath, 'utf8'));
 
 let sql = '-- Seed categories\n';
