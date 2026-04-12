@@ -9,5 +9,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [~] **Track: Implement Social Login and Registration with Google and GitHub**
+- [x] **Track: Implement Social Login and Registration with Google and GitHub**
 *Link: [./tracks/social_login_20260325/](./tracks/social_login_20260325/)*
