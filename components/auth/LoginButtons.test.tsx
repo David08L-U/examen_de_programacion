@@ -2,9 +2,13 @@ import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import { LoginButtons } from "./LoginButtons";
 
-// Mock next-auth/react
-vi.mock("next-auth/react", () => ({
-  signIn: vi.fn(),
+// Mock Supabase client
+vi.mock("@/lib/supabase/client", () => ({
+  supabase: {
+    auth: {
+      signInWithOAuth: vi.fn(),
+    },
+  },
 }));
 
 describe("LoginButtons", () => {

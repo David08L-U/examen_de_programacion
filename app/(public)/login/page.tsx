@@ -5,7 +5,7 @@ import { LoginButtons } from "@/components/auth/LoginButtons";
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen bg-[#EEF6F6] dark:bg-[#0f2320] flex items-center justify-center p-4 antialiased text-[#19322F] dark:text-gray-100 relative overflow-hidden">
+    <div className="min-h-screen bg-background flex items-center justify-center p-4 antialiased text-[#19322F] dark:text-gray-100 relative overflow-hidden">
       {/* Background Decorations */}
       <div className="absolute inset-0 pointer-events-none opacity-40">
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#D9ECC8]/30 rounded-full blur-3xl dark:bg-[#006655]/10"></div>

@@ -1,15 +1,24 @@
 "use client";
 
-import { signIn } from "next-auth/react";
 import { Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { supabase } from "@/lib/supabase/client";
 
 export function LoginButtons() {
+  const handleLogin = async (provider: 'google' | 'github') => {
+    await supabase.auth.signInWithOAuth({
+      provider,
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback`,
+      },
+    });
+  };
+
   return (
     <div className="space-y-4 w-full">
       <Button
         variant="outline"
-        onClick={() => signIn("google", { callbackUrl: "/" })}
+        onClick={() => handleLogin("google")}
         className="w-full flex items-center justify-center gap-3 bg-white dark:bg-[#1a3833] border-gray-100 dark:border-[#006655]/30 rounded-lg h-12 text-[#19322F] dark:text-white font-medium transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 relative overflow-hidden"
       >
         <svg className="w-5 h-5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -23,7 +32,7 @@ export function LoginButtons() {
 
       <Button
         variant="outline"
-        onClick={() => signIn("github", { callbackUrl: "/" })}
+        onClick={() => handleLogin("github")}
         className="w-full flex items-center justify-center gap-3 bg-white dark:bg-[#1a3833] border-gray-100 dark:border-[#006655]/30 rounded-lg h-12 text-[#19322F] dark:text-white font-medium transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 relative overflow-hidden"
       >
         <Github className="w-5 h-5" />
