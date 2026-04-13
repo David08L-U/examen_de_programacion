@@ -4,8 +4,8 @@
 - [x] Task: Install required shadcn/ui components (avatar, tabs, switch, separator) 21ed97a
 - [x] Task: Write tests and implement `UserProfileHeader` component (avatar, name, stats) acf2a07
 - [x] Task: Write tests and implement `SavedPropertiesGrid` component 285bd10
-- [~] Task: Write tests and implement `AccountPreferences` component
-- [ ] Task: Conductor - User Manual Verification 'Setup and UI Components' (Protocol in workflow.md)
+- [x] Task: Write tests and implement `AccountPreferences` component 2605749
+- [~] Task: Conductor - User Manual Verification 'Setup and UI Components' (Protocol in workflow.md)
 
 ## Phase 2: Data Fetching and Integration
 - [ ] Task: Create Supabase queries for user session data (name, email, avatar)
