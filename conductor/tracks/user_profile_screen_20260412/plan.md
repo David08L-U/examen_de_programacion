@@ -8,9 +8,9 @@
 - [x] Task: Conductor - User Manual Verification 'Setup and UI Components' (Protocol in workflow.md) e183301
 
 ## Phase 2: Data Fetching and Integration
-- [ ] Task: Create Supabase queries for user session data (name, email, avatar)
-- [ ] Task: Create Supabase queries for favorited properties (joining users, favorites, and properties tables)
-- [ ] Task: Implement server-side data fetching for the `/profile` page
+- [x] Task: Create Supabase queries for user session data (name, email, avatar) 2bc8288
+- [x] Task: Create Supabase queries for favorited properties (joining users, favorites, and properties tables) 2bc8288
+- [~] Task: Implement server-side data fetching for the `/profile` page
 - [ ] Task: Conductor - User Manual Verification 'Data Fetching and Integration' (Protocol in workflow.md)
 
 ## Phase 3: Assembly and Authentication
