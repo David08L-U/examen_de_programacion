@@ -32,7 +32,7 @@ export async function getUserFavoritesServer(userId: string) {
     return [];
   }
 
-  return data.map((item: any) => item.properties) as Property[];
+  return (data as unknown as { properties: Property }[]).map((item) => item.properties);
 }
 
 export async function getUserStatsServer(userId: string) {

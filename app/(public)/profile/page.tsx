@@ -13,7 +13,11 @@ export default async function ProfilePage() {
     redirect('/login');
   }
 
-  const userId = session.user.id!;
+  const userId = session.user.id;
+
+  if (!userId) {
+    redirect('/login');
+  }
   
   // Fetch data in parallel
   const [profile, favorites, stats] = await Promise.all([

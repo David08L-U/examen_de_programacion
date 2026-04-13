@@ -31,7 +31,7 @@ export async function getUserFavorites(userId: string) {
   }
 
   // Map the nested properties data
-  return data.map((item: any) => item.properties) as Property[];
+  return (data as unknown as { properties: Property }[]).map((item) => item.properties);
 }
 
 export async function getUserStats(userId: string) {
