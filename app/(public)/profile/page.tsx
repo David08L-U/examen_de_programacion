@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { auth } from '@/auth';
+import { createClient } from '@/lib/supabase/server';
 import { UserProfileHeader } from '@/components/UserProfileHeader';
 import { SavedPropertiesGrid } from '@/components/SavedPropertiesGrid';
 import { AccountPreferences } from '@/components/AccountPreferences';
@@ -7,17 +7,14 @@ import { getUserProfileServer, getUserFavoritesServer, getUserStatsServer } from
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export default async function ProfilePage() {
-  const session = await auth();
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
 
-  if (!session?.user) {
+  if (!user) {
     redirect('/login');
   }
 
-  const userId = session.user.id;
-
-  if (!userId) {
-    redirect('/login');
-  }
+  const userId = user.id;
   
   // Fetch data in parallel
   const [profile, favorites, stats] = await Promise.all([
@@ -27,8 +24,8 @@ export default async function ProfilePage() {
   ]);
 
   const userForHeader = {
-    name: profile?.full_name || session.user.name || 'User',
-    avatarUrl: profile?.avatar_url || session.user.image || undefined,
+    name: profile?.full_name || user.user_metadata?.full_name || 'User',
+    avatarUrl: profile?.avatar_url || user.user_metadata?.avatar_url || undefined,
     location: profile?.location || undefined,
     memberSince: profile?.member_since ? new Date(profile.member_since).getFullYear().toString() : undefined,
     stats: stats
@@ -73,7 +70,7 @@ export default async function ProfilePage() {
           </TabsContent>
 
           <TabsContent value="settings" className="mt-0 outline-none">
-            <AccountPreferences email={session.user.email || ''} />
+            <AccountPreferences email={user.email || ''} />
           </TabsContent>
         </Tabs>
       </main>

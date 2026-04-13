@@ -59,8 +59,10 @@ export function Navbar() {
               <Heart className={`h-5 w-5 ${pathname === '/favorites' ? 'fill-primary text-primary' : ''}`} />
             </Link>
           </Button>
-          <Button variant="ghost" size="icon" aria-label="Profile">
-            <User className="h-5 w-5" />
+          <Button variant="ghost" size="icon" aria-label="Profile" className="p-0">
+            <Link href="/profile" className="flex items-center justify-center w-full h-full">
+              <User className={`h-5 w-5 ${pathname === '/profile' ? 'text-primary' : ''}`} />
+            </Link>
           </Button>
         </div>
       </div>

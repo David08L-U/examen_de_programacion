@@ -21,9 +21,11 @@ describe('Navbar', () => {
     expect(screen.getByText(/About/i)).toBeInTheDocument();
   });
 
-  it('renders the user profile/login section', () => {
+  it('renders the user profile section with a link to /profile', () => {
     render(<Navbar />);
-    // Check for a profile icon or text
-    expect(screen.getByRole('button', { name: /profile|user/i })).toBeInTheDocument();
+    const profileButton = screen.getByRole('button', { name: /profile/i });
+    expect(profileButton).toBeInTheDocument();
+    const link = profileButton.querySelector('a');
+    expect(link).toHaveAttribute('href', '/profile');
   });
 });

@@ -1,36 +1,31 @@
 # Specification: Connect Home Page to Supabase
 
 ## Overview
-This track integrates the main landing page (`/`) of Luxu Real Estate with the Supabase backend. It replaces static mock data with dynamic data fetched directly from the database using Server-Side Rendering (SSR) and Loading Spinners. 
+The goal of this track is to transition the Luxu Real Estate home page from static mock data to dynamic data fetched directly from the Supabase backend. This involves updating the main landing page to act as a Server Component and refactoring the property display components to handle the live data structure.
 
 ## Functional Requirements
-1. **Featured Properties Integration:**
-    - Fetch properties marked as `isFeatured = true` (or equivalent status) from Supabase.
-    - Display the properties using existing UI components on the home page.
-2. **Recent Listings Integration:**
-    - Fetch the most recently added properties (ordered by `created_at` descending).
-    - Display them in a dedicated section.
-3. **Categories Integration:**
-    - Fetch property categories from the database (e.g., from the `categories` table).
-    - Display category links or cards on the home page to allow quick filtering.
-4. **Testimonials Integration:**
-    - Fetch user testimonials from the database.
-    - *Note: If a `testimonials` table does not exist, a simple migration will be required to create and seed it.*
-    - Display testimonials in a carousel or grid on the home page.
+1. **Dynamic Property Fetching:**
+    - Convert `app/(public)/page.tsx` into a Server Component.
+    - Fetch all available listings from the `properties` table in Supabase.
+    - Ensure the fetching logic uses the server-side Supabase client (`@/lib/supabase/server`).
+2. **Component Data Refactoring:**
+    - Update `PropertyGrid` and `PropertyCard` (and any related sub-components) to accept and correctly render the data structure returned by Supabase.
+    - Implement field mapping between the database schema (e.g., `image_url` or `images`) and the frontend expectations.
+3. **Mock Data Removal:**
+    - Completely remove the dependency on `lib/mock-data.ts` within the Home page route.
 
-## Non-Functional Requirements
-- **Data Fetching Strategy:** Utilize Server-Side Rendering (SSR) via Next.js App Router server components. Data fetching functions should be located in the `lib/` directory (e.g., `lib/home-server.ts`).
-- **Loading States:** Implement loading spinners (e.g., using `Suspense` boundaries in React 19) while data is being fetched or streamed.
-- **Error Handling:** Gracefully handle database connection errors or empty results (e.g., show a friendly message if no featured properties are available).
+## Technical Requirements
+- **Server-Side Data Fetching:** Use `createClient` from `@/lib/supabase/server` for all database interactions.
+- **Type Safety:** Ensure the mapped data adheres to the existing `Property` type or update the type definition to reflect the real schema.
+- **Performance:** Optimize the query to fetch only necessary fields if the table is large.
 
 ## Acceptance Criteria
-- Home page successfully loads all sections (Featured, Recent, Categories, Testimonials) from Supabase.
-- Featured properties match the database flags.
-- Recent listings accurately reflect the newest properties.
-- A loading spinner is visible during data fetching if utilizing React Suspense.
-- The UI matches the existing minimalist luxury design principles.
+- The Home page displays real properties from the Supabase database.
+- No mock data imports remain in the `page.tsx` file.
+- The UI remains visually consistent with the original design.
+- Property details (price, title, location, images) are correctly mapped and displayed.
 
 ## Out of Scope
-- Detailed property page implementation (e.g., `/properties/[id]`).
-- Advanced search and filtering logic on the home page.
-- User profile updates or authentication flows.
+- Implementation of testimonials or other secondary content sections.
+- Advanced loading states like skeleton screens (unless already present).
+- Changes to the search or filter functionality logic.
