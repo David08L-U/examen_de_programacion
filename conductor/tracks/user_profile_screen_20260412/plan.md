@@ -7,11 +7,11 @@
 - [x] Task: Write tests and implement `AccountPreferences` component 2605749
 - [x] Task: Conductor - User Manual Verification 'Setup and UI Components' (Protocol in workflow.md) e183301
 
-## Phase 2: Data Fetching and Integration
+## Phase 2: Data Fetching and Integration [checkpoint: 73091ff]
 - [x] Task: Create Supabase queries for user session data (name, email, avatar) 2bc8288
 - [x] Task: Create Supabase queries for favorited properties (joining users, favorites, and properties tables) 2bc8288
 - [x] Task: Implement server-side data fetching for the `/profile` page 8dcaf9c
-- [~] Task: Conductor - User Manual Verification 'Data Fetching and Integration' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Data Fetching and Integration' (Protocol in workflow.md) 73091ff
 
 ## Phase 3: Assembly and Authentication
 - [ ] Task: Assemble `UserProfileHeader`, `SavedPropertiesGrid`, and `AccountPreferences` into `/profile/page.tsx`
