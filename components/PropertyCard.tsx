@@ -86,7 +86,9 @@ export function PropertyCard({
       <CardFooter className="p-5 pt-0 flex flex-col gap-4">
         <div className="flex items-center justify-between w-full">
           <div className="flex flex-col">
-            <span className="text-xs text-muted-foreground font-medium uppercase tracking-tighter">Starting from</span>
+            <span className="text-xs text-muted-foreground font-medium uppercase tracking-tighter">
+              {property.status === 'FOR RENT' ? 'Monthly Rent' : 'Starting from'}
+            </span>
             <span className="text-2xl font-black tracking-tight text-primary">
               ${property.price.toLocaleString()}
             </span>
@@ -94,7 +96,7 @@ export function PropertyCard({
         </div>
         {actionText === 'View Details' && !onActionClick ? (
           <Link 
-            href={`/${property.id}`}
+            href={`/${property.slug || property.id}`}
             className={cn(buttonVariants({ variant: 'default' }), "w-full font-semibold rounded-lg flex items-center justify-center")}
           >
             {actionText}

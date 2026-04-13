@@ -44,9 +44,16 @@ describe('PropertyCard', () => {
     expect(screen.getByText(/Featured/i)).toBeInTheDocument();
   });
 
-  it('navigates to the property details page when clicking the action button', () => {
-    render(<PropertyCard property={property} />);
+  it('navigates to the property details page using slug if available', () => {
+    const slugProperty = { ...property, slug: 'test-property-slug' };
+    render(<PropertyCard property={slugProperty} />);
     const detailsLink = screen.getByRole('link', { name: /View Details/i });
-    expect(detailsLink).toHaveAttribute('href', `/${property.id}`);
+    expect(detailsLink).toHaveAttribute('href', '/test-property-slug');
+  });
+
+  it('displays "Monthly Rent" for rent properties', () => {
+    const rentProperty = { ...property, status: 'FOR RENT' as any };
+    render(<PropertyCard property={rentProperty} />);
+    expect(screen.getByText(/Monthly Rent/i)).toBeInTheDocument();
   });
 });
