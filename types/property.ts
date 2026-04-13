@@ -1,6 +1,6 @@
-export type PropertyType = 'Residential' | 'Commercial' | 'Land' | 'Industrial' | 'Villa' | 'Penthouse' | 'House';
+export type PropertyType = 'Residential' | 'Commercial' | 'Land' | 'Industrial' | 'Villa' | 'Penthouse' | 'House' | 'Apartment';
 
-export type ListingStatus = 'FOR SALE' | 'FOR RENT' | 'Exclusive' | 'New Arrival' | 'Featured';
+export type ListingStatus = 'FOR SALE' | 'FOR RENT' | 'Exclusive' | 'New Arrival' | 'Featured' | 'Premium' | 'New';
 
 export interface Property {
   id: string;
@@ -19,6 +19,12 @@ export interface Property {
   description: string;
   amenities: string[];
   isFeatured?: boolean;
+  latitude?: number;
+  longitude?: number;
+  slug: string;
+  category_id?: string;
+  created_at?: string;
+  updated_at?: string;
 }
 
 export interface PropertyFilter {
