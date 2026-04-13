@@ -12,9 +12,9 @@
 - [x] Task: Conductor - User Manual Verification 'Component Readiness' (Protocol in workflow.md) ef1da77
 
 ## Phase 3: Page Integration
-- [ ] Task: Modify `app/(public)/page.tsx` to be an `async` Server Component
-- [ ] Task: Implement data fetching using `createClient` from `@/lib/supabase/server`
-- [ ] Task: Map database results to the frontend `Property` type
-- [ ] Task: Replace mock data usage with the fetched properties
-- [ ] Task: Remove all imports of `mock-data.ts` from the page
-- [ ] Task: Conductor - User Manual Verification 'Home Page Live Data' (Protocol in workflow.md)
+- [x] Task: Modify `app/(public)/page.tsx` to be an `async` Server Component 7cc3a16
+- [x] Task: Implement data fetching using `createClient` from `@/lib/supabase/server` 7cc3a16
+- [x] Task: Map database results to the frontend `Property` type 7cc3a16
+- [x] Task: Replace mock data usage with the fetched properties 7cc3a16
+- [x] Task: Remove all imports of `mock-data.ts` from the page 7cc3a16
+- [~] Task: Conductor - User Manual Verification 'Home Page Live Data' (Protocol in workflow.md)
