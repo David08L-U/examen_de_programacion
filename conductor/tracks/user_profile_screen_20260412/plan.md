@@ -14,6 +14,6 @@
 - [x] Task: Conductor - User Manual Verification 'Data Fetching and Integration' (Protocol in workflow.md) 73091ff
 
 ## Phase 3: Assembly and Authentication
-- [ ] Task: Assemble `UserProfileHeader`, `SavedPropertiesGrid`, and `AccountPreferences` into `/profile/page.tsx`
-- [ ] Task: Implement authentication check and redirect in `/profile` route
-- [ ] Task: Conductor - User Manual Verification 'Assembly and Authentication' (Protocol in workflow.md)
+- [x] Task: Assemble `UserProfileHeader`, `SavedPropertiesGrid`, and `AccountPreferences` into `/profile/page.tsx` ea9689a
+- [x] Task: Implement authentication check and redirect in `/profile` route ea9689a
+- [~] Task: Conductor - User Manual Verification 'Assembly and Authentication' (Protocol in workflow.md)
