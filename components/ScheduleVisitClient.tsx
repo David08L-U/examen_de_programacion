@@ -3,8 +3,6 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { mockProperties } from '@/lib/mock-data';
-import { notFound, useParams } from 'next/navigation';
 import { PropertySummaryCard } from '@/components/PropertySummaryCard';
 import { Calendar } from '@/components/Calendar';
 import { TimeSlotPicker } from '@/components/TimeSlotPicker';
@@ -14,6 +12,9 @@ import { Textarea } from '@/components/ui/textarea';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
+import { Property } from '@/types/property';
+import { supabase } from '@/lib/supabase/client';
+import { useRouter } from 'next/navigation';
 
 const formSchema = z.object({
   date: z.date({
@@ -27,24 +28,22 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-export default function ScheduleViewingPage() {
-  const params = useParams();
-  const id = params.id as string;
-  const property = mockProperties.find((p) => p.id === id);
+interface ScheduleVisitClientProps {
+  property: Property;
+}
+
+export function ScheduleVisitClient({ property }: ScheduleVisitClientProps) {
+  const router = useRouter();
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
 
   const { control, handleSubmit, formState: { errors } } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      date: new Date(2023, 9, 8),
+      date: new Date(),
       time: "10:00 AM",
       message: "",
     }
   });
-
-  if (!property) {
-    notFound();
-    return null;
-  }
 
   const timeSlots = [
     "09:00 AM", "09:30 AM", "10:00 AM", "10:30 AM",
@@ -53,16 +52,44 @@ export default function ScheduleViewingPage() {
 
   const disabledSlots = ["01:00 PM"];
 
-  const onSubmit = (data: FormValues) => {
-    console.log("Form Submitted:", data);
-    alert(`Visit scheduled successfully for ${data.date.toLocaleDateString()} at ${data.time}`);
+  const onSubmit = async (data: FormValues) => {
+    setIsSubmitting(true);
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      
+      if (!user) {
+        router.push('/login');
+        return;
+      }
+
+      const { error } = await supabase
+        .from('visits')
+        .insert({
+          user_id: user.id,
+          property_id: property.id,
+          visit_date: data.date.toISOString().split('T')[0],
+          visit_time: data.time,
+          message: data.message,
+        });
+
+      if (error) throw error;
+
+      alert(`Visit scheduled successfully for ${data.date.toLocaleDateString()} at ${data.time}`);
+      router.push('/profile');
+      router.refresh();
+    } catch (error: any) {
+      console.error('Error scheduling visit:', error);
+      alert('Failed to schedule visit. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <div className="flex-1 flex flex-col items-center py-8 px-4 md:px-8 bg-muted/10 min-h-full">
       <div className="w-full max-w-7xl mb-6">
         <Link 
-          href={`/${id}`}
+          href={`/${property.slug}`}
           className="flex items-center gap-2 group text-nordic/60 hover:text-primary transition-colors w-fit"
         >
           <ArrowLeft className="h-5 w-5 group-hover:-translate-x-1 transition-transform" />
@@ -150,11 +177,14 @@ export default function ScheduleViewingPage() {
 
             {/* Footer Actions */}
             <div className="pt-8 mt-8 border-t border-slate-100 flex items-center justify-end gap-4">
-              <Button type="button" variant="ghost" className="text-slate-500 font-bold hover:text-nordic" asChild>
-                <Link href={`/${id}`}>Cancel</Link>
-              </Button>
-              <Button type="submit" className="bg-primary hover:bg-primary/90 text-white font-bold py-6 px-8 rounded-xl shadow-lg shadow-primary/20 transition-all flex items-center gap-2">
-                Confirm Visit
+              <Link 
+                href={`/${property.slug}`} 
+                className="inline-flex items-center justify-center px-4 py-2 text-sm font-bold text-slate-500 hover:text-nordic transition-colors"
+              >
+                Cancel
+              </Link>
+              <Button type="submit" disabled={isSubmitting} className="bg-primary hover:bg-primary/90 text-white font-bold py-6 px-8 rounded-xl shadow-lg shadow-primary/20 transition-all flex items-center gap-2">
+                {isSubmitting ? 'Confirming...' : 'Confirm Visit'}
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </div>

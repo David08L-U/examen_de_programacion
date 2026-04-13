@@ -1,6 +1,6 @@
 'use client';
 
-import { useFavorites, SortOption } from '@/hooks/use-favorites';
+import { useFavoritesSupabase, SortOption } from '@/hooks/use-favorites-supabase';
 import { PropertyCard } from '@/components/PropertyCard';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -13,7 +13,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 export default function FavoritesPage() {
-  const { favorites, removeFavorite, sortFavorites } = useFavorites();
+  const { favorites, removeFavorite, sortFavorites, isLoading } = useFavoritesSupabase();
   const [mounted, setMounted] = useState(false);
   
   useEffect(() => {

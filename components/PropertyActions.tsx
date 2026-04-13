@@ -4,14 +4,14 @@ import { Button } from '@/components/ui/button';
 import { useRouter } from 'next/navigation';
 
 interface PropertyActionsProps {
-  propertyId: string;
+  propertySlug: string;
 }
 
-export function PropertyActions({ propertyId }: PropertyActionsProps) {
+export function PropertyActions({ propertySlug }: PropertyActionsProps) {
   const router = useRouter();
 
   const handleScheduleVisit = () => {
-    router.push(`/${propertyId}/schedule`);
+    router.push(`/${propertySlug}/schedule`);
   };
 
   const handleContactAgent = () => {

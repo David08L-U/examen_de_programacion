@@ -15,7 +15,7 @@ export function HomeClient({ initialProperties }: HomeClientProps) {
   const filteredProperties = useMemo(() => {
     return initialProperties.filter((property) => {
       // Location filter
-      if (filters.location && !property.location.toLowerCase().includes(filters.location.toLowerCase())) {
+      if (filters.location && !(property.location || '').toLowerCase().includes(filters.location.toLowerCase())) {
         return false;
       }
       // Type filter

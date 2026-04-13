@@ -68,6 +68,7 @@ export function Calendar({ value, onChange, className }: CalendarProps) {
       calendarDays.push(
         <button
           key={d}
+          type="button"
           onClick={() => handleDateClick(d)}
           className={cn(
             "text-sm py-2 rounded-lg transition-all relative",

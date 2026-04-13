@@ -1,8 +1,11 @@
 "use client";
 
-import { MapPin, Edit2 } from "lucide-react";
+import { MapPin, Edit2, LogOut } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
+import { Button } from "@/components/ui/button";
+import { supabase } from "@/lib/supabase/client";
+import { useRouter } from "next/navigation";
 
 interface UserProfileHeaderProps {
   user: {
@@ -19,8 +22,30 @@ interface UserProfileHeaderProps {
 }
 
 export function UserProfileHeader({ user }: UserProfileHeaderProps) {
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    router.refresh();
+    router.push("/login");
+  };
+
+  const handleEditProfile = () => {
+    alert("Edit profile feature coming soon!");
+  };
+
   return (
-    <header className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-16 bg-[#D9ECC8] p-8 rounded-3xl shadow-sm border border-[#19322F]/5">
+    <header className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-16 bg-[#D9ECC8] p-8 rounded-3xl shadow-sm border border-[#19322F]/5 relative">
+      <Button 
+        variant="ghost" 
+        size="sm" 
+        onClick={handleLogout}
+        className="absolute top-4 right-4 text-[#19322F]/60 hover:text-[#19322F] hover:bg-white/20 gap-2 font-semibold"
+      >
+        <LogOut className="size-4" />
+        Sign Out
+      </Button>
+
       <div className="flex items-center gap-6">
         <div className="relative group">
           <Avatar className="w-24 h-24 lg:w-32 lg:h-32 border-4 border-white shadow-lg">
@@ -29,7 +54,10 @@ export function UserProfileHeader({ user }: UserProfileHeaderProps) {
               {user.name.charAt(0)}
             </AvatarFallback>
           </Avatar>
-          <button className="absolute bottom-0 right-0 w-8 h-8 lg:w-10 lg:h-10 bg-[#006655] text-white rounded-full flex items-center justify-center hover:bg-[#19322F] transition-colors shadow-md">
+          <button 
+            onClick={handleEditProfile}
+            className="absolute bottom-0 right-0 w-8 h-8 lg:w-10 lg:h-10 bg-[#006655] text-white rounded-full flex items-center justify-center hover:bg-[#19322F] transition-colors shadow-md"
+          >
             <Edit2 className="size-4 lg:size-5" />
           </button>
         </div>

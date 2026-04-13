@@ -2,15 +2,34 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { User, Search, Heart, Menu } from 'lucide-react';
+import { User, Search, Heart, Menu, LogIn } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { supabase } from '@/lib/supabase/client';
+import { useEffect, useState } from 'react';
+import { User as SupabaseUser } from '@supabase/supabase-js';
 
 export function Navbar() {
   const pathname = usePathname();
+  const [user, setUser] = useState<SupabaseUser | null>(null);
+
+  useEffect(() => {
+    const getUser = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      setUser(user);
+    };
+
+    getUser();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center justify-between">
+      <div className="container flex h-16 items-center justify-between mx-auto px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <div className="flex items-center gap-2">
           <Link href="/" className="flex items-center space-x-2">
@@ -54,16 +73,22 @@ export function Navbar() {
           <Button variant="ghost" size="icon">
             <Search className="h-5 w-5" />
           </Button>
-          <Button variant="ghost" size="icon" className="p-0">
-            <Link href="/favorites" className="flex items-center justify-center w-full h-full">
-              <Heart className={`h-5 w-5 ${pathname === '/favorites' ? 'fill-primary text-primary' : ''}`} />
+          
+          {user ? (
+            <>
+              <Link href="/favorites" className="inline-flex items-center justify-center size-8 rounded-lg hover:bg-muted transition-colors">
+                <Heart className={`h-5 w-5 ${pathname === '/favorites' ? 'fill-primary text-primary' : ''}`} />
+              </Link>
+              <Link href="/profile" className="inline-flex items-center justify-center size-8 rounded-lg hover:bg-muted transition-colors">
+                <User className={`h-5 w-5 ${pathname === '/profile' ? 'text-primary' : ''}`} />
+              </Link>
+            </>
+          ) : (
+            <Link href="/login" className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2">
+              <LogIn className="h-4 w-4" />
+              Sign In
             </Link>
-          </Button>
-          <Button variant="ghost" size="icon" aria-label="Profile" className="p-0">
-            <Link href="/profile" className="flex items-center justify-center w-full h-full">
-              <User className={`h-5 w-5 ${pathname === '/profile' ? 'text-primary' : ''}`} />
-            </Link>
-          </Button>
+          )}
         </div>
       </div>
     </nav>

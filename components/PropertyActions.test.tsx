@@ -12,21 +12,21 @@ vi.mock('next/navigation', () => ({
 
 describe('PropertyActions', () => {
   it('renders the action buttons', () => {
-    render(<PropertyActions propertyId="1" />);
+    render(<PropertyActions propertySlug="test-slug" />);
     expect(screen.getByRole('button', { name: /Schedule Visit/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Contact Agent/i })).toBeInTheDocument();
   });
 
   it('navigates to the schedule route when "Schedule Visit" is clicked', () => {
-    render(<PropertyActions propertyId="1" />);
+    render(<PropertyActions propertySlug="test-slug" />);
     const scheduleButton = screen.getByRole('button', { name: /Schedule Visit/i });
     fireEvent.click(scheduleButton);
-    expect(pushMock).toHaveBeenCalledWith('/1/schedule');
+    expect(pushMock).toHaveBeenCalledWith('/test-slug/schedule');
   });
 
   it('alerts when "Contact Agent" is clicked', () => {
     const alertMock = vi.spyOn(window, 'alert').mockImplementation(() => {});
-    render(<PropertyActions propertyId="1" />);
+    render(<PropertyActions propertySlug="test-slug" />);
     const contactButton = screen.getByRole('button', { name: /Contact Agent/i });
     fireEvent.click(contactButton);
     expect(alertMock).toHaveBeenCalledWith('Contact feature coming soon');

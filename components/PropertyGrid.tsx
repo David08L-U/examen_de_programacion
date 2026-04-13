@@ -2,6 +2,7 @@
 
 import { PropertyCard } from './PropertyCard';
 import { Property } from '@/types/property';
+import { useFavoritesSupabase } from '@/hooks/use-favorites-supabase';
 
 interface PropertyGridProps {
   properties: Property[];
@@ -10,6 +11,8 @@ interface PropertyGridProps {
 }
 
 export function PropertyGrid({ properties, title, subtitle }: PropertyGridProps) {
+  const { toggleFavorite, isFavorite } = useFavoritesSupabase();
+
   if (properties.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
@@ -21,7 +24,7 @@ export function PropertyGrid({ properties, title, subtitle }: PropertyGridProps)
 
   return (
     <section className="py-12 md:py-20">
-      <div className="container px-4 md:px-6">
+      <div className="container px-4 md:px-6 mx-auto">
         {(title || subtitle) && (
           <div className="flex flex-col space-y-4 mb-12">
             {title && (
@@ -39,7 +42,12 @@ export function PropertyGrid({ properties, title, subtitle }: PropertyGridProps)
         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {properties.map((property) => (
-            <PropertyCard key={property.id} property={property} />
+            <PropertyCard 
+              key={property.id} 
+              property={property} 
+              isFavorite={isFavorite(property.id)}
+              onFavoriteToggle={toggleFavorite}
+            />
           ))}
         </div>
       </div>

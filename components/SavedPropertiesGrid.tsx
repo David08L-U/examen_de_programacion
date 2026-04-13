@@ -2,12 +2,15 @@
 
 import { PropertyCard } from './PropertyCard';
 import { Property } from '@/types/property';
+import { useFavoritesSupabase } from '@/hooks/use-favorites-supabase';
 
 interface SavedPropertiesGridProps {
   properties: Property[];
 }
 
 export function SavedPropertiesGrid({ properties }: SavedPropertiesGridProps) {
+  const { toggleFavorite } = useFavoritesSupabase();
+
   if (properties.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center bg-white rounded-2xl border border-[#19322F]/5 shadow-sm">
@@ -24,6 +27,7 @@ export function SavedPropertiesGrid({ properties }: SavedPropertiesGridProps) {
           key={property.id} 
           property={property} 
           isFavorite={true}
+          onFavoriteToggle={toggleFavorite}
         />
       ))}
     </div>
