@@ -18,10 +18,19 @@ export function SearchBar({ onSearch, onOpenFilters }: SearchBarProps) {
   
   const propertyTypes = ['Residential', 'Commercial', 'Land', 'Industrial'];
 
+  const handleTypeClick = (type: string) => {
+    const newType = selectedType === type ? null : type;
+    setSelectedType(newType);
+    onSearch({ 
+      location, 
+      type: (newType as any) || undefined 
+    });
+  };
+
   const handleSearch = () => {
     onSearch({ 
       location, 
-      type: selectedType as any || undefined 
+      type: (selectedType as any) || undefined 
     });
   };
 
@@ -36,6 +45,7 @@ export function SearchBar({ onSearch, onOpenFilters }: SearchBarProps) {
               onChange={(e) => setLocation(e.target.value)}
               placeholder="Search for location, neighborhood, or city..." 
               className="pl-10 h-12 border-none focus-visible:ring-0"
+              onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
             />
           </div>
           <div className="flex gap-2">
@@ -65,7 +75,7 @@ export function SearchBar({ onSearch, onOpenFilters }: SearchBarProps) {
             key={type} 
             variant={selectedType === type ? "default" : "outline"}
             className="px-4 py-1.5 text-sm cursor-pointer transition-colors"
-            onClick={() => setSelectedType(selectedType === type ? null : type)}
+            onClick={() => handleTypeClick(type)}
           >
             {type}
           </Badge>

@@ -70,9 +70,9 @@ export function Navbar() {
           <Button variant="ghost" size="icon" className="md:hidden">
             <Menu className="h-5 w-5" />
           </Button>
-          <Button variant="ghost" size="icon">
+          <Link href="/discover" className="inline-flex items-center justify-center size-9 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground">
             <Search className="h-5 w-5" />
-          </Button>
+          </Link>
           
           {user ? (
             <>

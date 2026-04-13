@@ -14,9 +14,15 @@ export function HomeClient({ initialProperties }: HomeClientProps) {
 
   const filteredProperties = useMemo(() => {
     return initialProperties.filter((property) => {
-      // Location filter
-      if (filters.location && !(property.location || '').toLowerCase().includes(filters.location.toLowerCase())) {
-        return false;
+      // Location and Title search (the location filter in SearchBar is the main search input)
+      if (filters.location) {
+        const searchTerm = filters.location.toLowerCase();
+        const matchesLocation = (property.location || '').toLowerCase().includes(searchTerm);
+        const matchesTitle = (property.title || '').toLowerCase().includes(searchTerm);
+        
+        if (!matchesLocation && !matchesTitle) {
+          return false;
+        }
       }
       // Type filter
       if (filters.type && property.type !== filters.type) {

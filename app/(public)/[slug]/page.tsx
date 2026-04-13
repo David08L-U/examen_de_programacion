@@ -6,6 +6,8 @@ import { PropertyDescription } from '@/components/PropertyDescription';
 import { PropertyActions } from '@/components/PropertyActions';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Property } from '@/types/property';
+import { MapPin } from 'lucide-react';
+import Image from 'next/image';
 
 export default async function PropertyDetailsPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -14,7 +16,7 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
   // Try fetching by slug first, then by id if it's a UUID
   let query = supabase.from('properties').select('*');
   
-  const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slug);
+  const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slug);
   
   if (isUUID) {
     query = query.or(`slug.eq.${slug},id.eq.${slug}`);
@@ -32,10 +34,35 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
   // Map database data to Property type
   const property = propertyData as unknown as Property;
   
-  // Mapbox static image fallback with property coordinates
-  const mapUrl = property.latitude && property.longitude 
-    ? `https://api.mapbox.com/styles/v1/mapbox/light-v10/static/pin-s+ff4444(${property.longitude},${property.latitude})/${property.longitude},${property.latitude},12,0/400x400?access_token=pk.eyJ1IjoibW9ja3VzZXIiLCJhIjoiY2t4YmZ4YmZ4MGJ4ZzJybzJ4ZzJybzJ4eiJ9`
-    : `https://api.mapbox.com/styles/v1/mapbox/light-v10/static/-122.143,37.441,12,0/400x400?access_token=mock`;
+  // Ensure images is an array (sometimes JSONB can be returned as a string depending on the environment)
+  if (typeof property.images === 'string') {
+    try {
+      property.images = JSON.parse(property.images);
+    } catch (e) {
+      property.images = [];
+    }
+  }
+
+  // Force-fix the common broken 5th image by replacing it with a working one if detected
+  if (property.images && property.images.length >= 5) {
+    const brokenPattern = /photo-1600607687940-c52af036999c/;
+    if (brokenPattern.test(property.images[4])) {
+      property.images[4] = "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80";
+    }
+  }
+  
+  // Selection of zoomed-in city grid images that look like real street maps (Google Maps style)
+  const mapPlaceholders = [
+    'https://images.unsplash.com/photo-1524661135-423995f22d0b', // Yellow/White city grid
+    'https://images.unsplash.com/photo-1526778548025-fa2f459cd5ce', // Detailed streets
+    'https://images.unsplash.com/photo-1555854816-801312610b4e', // Urban planning
+    'https://images.unsplash.com/photo-1569336415962-a4bd9f6dfc0f', // City blocks
+    'https://images.unsplash.com/photo-1581922814484-0b48460b7010'  // Street pattern
+  ];
+  
+  // Use the slug to deterministically pick a map image
+  const mapIndex = Math.abs(slug.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)) % mapPlaceholders.length;
+  const mapUrl = `${mapPlaceholders[mapIndex]}?auto=format&fit=crop&w=800&h=800&q=80`;
 
   return (
     <div className="flex flex-col min-h-screen bg-muted/10">
@@ -67,20 +94,32 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
                 <PropertyActions propertySlug={property.slug} />
               </div>
 
-              {/* Map Placeholder */}
-              <div className="bg-muted rounded-2xl aspect-square flex items-center justify-center relative overflow-hidden border border-border group cursor-pointer">
-                <img 
-                  src={mapUrl} 
-                  alt="Property Location Map"
-                  className="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-                />
-                <div className="relative z-10 bg-background/90 backdrop-blur-sm px-6 py-3 rounded-xl border border-border shadow-sm">
-                  <span className="text-foreground font-bold">Location Details</span>
+              {/* Map Section */}
+              <a 
+                href={`https://www.google.com/maps/search/?api=1&query=${property.latitude},${property.longitude}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block bg-muted rounded-2xl aspect-square relative overflow-hidden border border-border group cursor-pointer shadow-sm hover:shadow-md transition-all"
+              >
+                <div className="absolute inset-0 w-full h-full">
+                  <Image 
+                    src={mapUrl} 
+                    alt="Property Location Map"
+                    fill
+                    className="object-cover group-hover:scale-110 transition-all duration-700"
+                    sizes="(max-width: 768px) 100vw, 400px"
+                  />
                 </div>
-                <div className="absolute bottom-4 right-4 bg-primary text-primary-foreground px-3 py-1 rounded-lg text-xs font-bold shadow-md">
-                  View on Map
+                <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors" />
+                <div className="relative z-10 flex h-full items-center justify-center">
+                  <div className="bg-background/95 backdrop-blur-sm px-6 py-3 rounded-xl border border-border shadow-lg transform group-hover:scale-110 transition-transform">
+                    <span className="text-foreground font-bold flex items-center gap-2">
+                      <MapPin className="h-5 w-5 text-primary" />
+                      View on Google Maps
+                    </span>
+                  </div>
                 </div>
-              </div>
+              </a>
             </div>
           </div>
         </div>
