@@ -6,10 +6,10 @@
 - [x] Task: Conductor - User Manual Verification 'Schema Alignment' (Protocol in workflow.md) 7116e3d
 
 ## Phase 2: Component Refactoring
-- [ ] Task: Update `components/PropertyCard.tsx` to handle the Supabase data structure (including image mapping)
-- [ ] Task: Update `components/PropertyGrid.tsx` to pass real data to the cards
-- [ ] Task: Write/Update unit tests for `PropertyCard` with the new data structure
-- [ ] Task: Conductor - User Manual Verification 'Component Readiness' (Protocol in workflow.md)
+- [x] Task: Update `components/PropertyCard.tsx` to handle the Supabase data structure (including image mapping) d258e3c
+- [x] Task: Update `components/PropertyGrid.tsx` to pass real data to the cards d258e3c
+- [x] Task: Write/Update unit tests for `PropertyCard` with the new data structure d258e3c
+- [~] Task: Conductor - User Manual Verification 'Component Readiness' (Protocol in workflow.md)
 
 ## Phase 3: Page Integration
 - [ ] Task: Modify `app/(public)/page.tsx` to be an `async` Server Component
