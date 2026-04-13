@@ -21,6 +21,20 @@ Implement the User Profile screen for Luxu Real Estate based on the provided des
 -   **Responsiveness:** Ensure the profile layout adapts seamlessly across mobile, tablet, and desktop views.
 -   **Authentication:** The screen must be protected and only accessible to authenticated users. Unauthenticated users should be redirected to the login page.
 
+## Technical Requirements
+-   **Framework:** Next.js (App Router)
+-   **Styling:** Tailwind CSS
+-   **UI Components (shadcn/ui):**
+    -   `Avatar`: Profile pictures.
+    -   `Button`: All interactive actions.
+    -   `Card`: Property listings and section containers.
+    -   `Tabs`: Profile navigation.
+    -   `Switch`: Notification toggles.
+    -   `Input`: Email display field.
+    -   `Separator`: Visual dividers in stats.
+    -   `Label`: Form field labels.
+-   **Icons:** Lucide React and Material Icons (as per mockup).
+
 ## Acceptance Criteria
 -   Authenticated user can access their profile page.
 -   User's name, avatar, and email are accurately populated from their Supabase session.
