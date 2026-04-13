@@ -1,9 +1,9 @@
 # Implementation Plan: Connect Home Page to Supabase
 
-## Phase 1: Database Schema Verification
+## Phase 1: Database Schema Verification [checkpoint: 7116e3d]
 - [x] Task: Verify the `properties` table structure and column names in Supabase 8d4d3c3
 - [x] Task: Update the `Property` type definition in `types/property.ts` to align with the database schema if necessary 375e834
-- [~] Task: Conductor - User Manual Verification 'Schema Alignment' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Schema Alignment' (Protocol in workflow.md) 7116e3d
 
 ## Phase 2: Component Refactoring
 - [ ] Task: Update `components/PropertyCard.tsx` to handle the Supabase data structure (including image mapping)
